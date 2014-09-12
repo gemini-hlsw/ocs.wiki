@@ -51,7 +51,7 @@ flow but a natural migration with git.  To get started, from your cloned fork of
 switch the development branch and bring it up to date
 
     $ cd path/ocs
-    $ git checkout development
+    $ git checkout develop
     $ git pull
 
 Finally create a new branch for developing the latest feature request.  If this is based on a JIRA ticket,
