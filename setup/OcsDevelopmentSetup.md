@@ -38,7 +38,7 @@ old SVN repository.  You should check this project out somewhere on disk and the
 script it contains to setup symlinks back to these files
 
     $ svn co ... ocs-credentials
-    $ ocs-credentials/trunk/link.sh -v path/to/ocs/project 
+    $ ocs-credentials/trunk/link.sh -v path/to/ocs 
 
 Use the `--dry-run` argument if you want to check what it would do before actually committing to it.
 
