@@ -75,7 +75,7 @@ rather than a simple merge.  That will place your changes after those that have 
 the integration branch from which your branch was started.
 
     $ git checkout develop # go back to develop branch
-    $ git pull central # incorporate the latest updates
+    $ git pull central develop # incorporate the latest updates
     $ git push origin # push them to your fork
     $ git checkout feature/REL-123 # switch back to your feature branch
     $ git rebase develop
