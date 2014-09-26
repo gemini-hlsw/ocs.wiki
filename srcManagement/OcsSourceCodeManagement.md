@@ -160,12 +160,12 @@ Commit these changes to your fork for safekeeping or to start a new pull request
 Eventually others will merge in their pull requests and you'll no longer be up to date with the central repository.  You'll want to make sure that your changes are still compatible with the latest changes from other developers.  We recommend using the `rebase` command for this.  It will change your commits to make them as if based on the tip of the `develop` branch.
 
     git checkout develop # go back to develop branch
-    git pull central # incorporate the latest updates
+    git pull central develop # incorporate the latest updates
     git push origin # push them to your fork
     git checkout feature/REL-123 # switch back to your feature branch
     git rebase develop
 
-The `rebase` command will base your changes from the current tip of the `develop` branch.  At this point you can fix any merge issues that might come up, run tests, continue developing or initiate your pull request merge.  When you're ready, send the latest updates to your fork and then open the pull request on GitHub.
+The `rebase` command will base your changes from the current tip of the `develop` branch. (If you've already pushed commits to your fork, see the [note about force pushes](#when-push-comes-to-shove).) At this point you can fix any merge issues that might come up, run tests, continue developing or initiate your pull request merge.  When you're ready, send the latest updates to your fork and then open the pull request on GitHub.
 
     git push origin # publish your work for review
 
@@ -176,8 +176,22 @@ Keep in mind that you can make changes even after you open the pull request.  An
     git pull central # pick up the merged-in changes in develop
     git branch -d feature/REL-123 # delete the local branch
     
+##### When push comes to shove
 
- 
+Assuming you've already pushed changes to your fork, a rebased local feature branch can no longer be pushed cleanly.
+
+    $ git push origin feature/REL-123
+    To https://github.com/swalker2m/ocs
+     ! [rejected]        feature/REL-123 -> feature/REL-123 (non-fast-forward)
+    error: failed to push some refs to 'https://github.com/swalker2m/ocs'
+
+You can get around this with a `push -f` or `push --force`
+
+    $ git push -f origin feature/REL-123
+    ...
+     + 7d1b7de...d02a552 feature/REL-123 -> feature/REL-123 (forced update)
+
+This will keep the ["network" graph][network] commit/history clean when the PR is ultimately merged.
 
 ### Peer Review and Pull Requests
 
@@ -209,5 +223,5 @@ JIRA has been configured to show commits to our repository if you're viewing an 
 [git rebase command]: https://www.atlassian.com/git/tutorial/rewriting-git-history#!rebase
 [pull requests]: https://help.github.com/articles/using-pull-requests
 [setting up]: https://github.com/gemini-hlsw/ocs-test/wiki/OcsDevelopmentSetup
-
+[network]: https://github.com/gemini-hlsw/ocs/network
 
