@@ -173,8 +173,9 @@ Keep in mind that you can make changes even after you open the pull request.  An
 
     git push origin :feature/REL-123 # delete the remote public branch
     git checkout develop # switch to the develop branch
-    git pull central # pick up the merged-in changes in develop
+    git pull central develop # pick up the merged-in changes in develop
     git branch -d feature/REL-123 # delete the local branch
+    git push origin develop # update your fork
     
 ##### When push comes to shove
 
