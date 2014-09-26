@@ -83,10 +83,26 @@ the integration branch from which your branch was started.
 If you've already opened a pull request for your feature, don't worry.  It will be updated to reflect
 any changes that you make.
 
+#### When push comes to shove
 
+Assuming you've already pushed changes to your fork, a rebased local feature branch can no longer be pushed cleanly.
+
+    $ git push origin feature/REL-123
+    To https://github.com/swalker2m/ocs
+     ! [rejected]        feature/REL-123 -> feature/REL-123 (non-fast-forward)
+    error: failed to push some refs to 'https://github.com/swalker2m/ocs'
+
+You can get around this with a `push -f` or `push --force`
+
+    $ git push -f origin feature/REL-123
+    ...
+     + 7d1b7de...d02a552 feature/REL-123 -> feature/REL-123 (forced update)
+
+This will keep the ["network" graph][network] commit/history clean when the PR is ultimately merged.
 
 [team]: https://github.com/gemini-hlsw
 [help password]: https://help.github.com/articles/caching-your-github-password-in-git
 [help fork]: https://help.github.com/articles/fork-a-repo 
 [git completion]: https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.bash
 [git prompt]: https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
+[network]: https://github.com/gemini-hlsw/ocs/network
