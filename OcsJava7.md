@@ -27,4 +27,4 @@ You can launch sbt and execute builds as usual
 ## Releases
 For a releases you need to have the jres for the platforms you want to build, e.g. Windows, Linux[32|64], OSX. You can put them at any place and refer to it in a file called jres.sbt with a content like
 
-    ocsJreDir in ThisBuild := file("/Users/cquiroz/jres7")
+    ocsJreDir in ThisBuild := file("/Users/<myusername>/jres7")
