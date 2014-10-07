@@ -7,5 +7,4 @@ Let's make a list of standards we'd like to suggest/discuss, and maybe we can na
 
 ### Scala
 
-* 
 *
