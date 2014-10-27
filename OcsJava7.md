@@ -24,6 +24,14 @@ Make sure Java 7 is your default before launching sbt
 ## Sbt
 You can launch sbt and execute builds as usual
 
+## OS X Hostname Issues
+
+After updating to 1.7 on a Mac you may experience random network issues like failure to start the spdb with JMX flags turned on or exceptions working with the channel access bundle.  Carlos tracked this down to a problem with the hostname and doing
+
+    scutil --set HostName localhost
+
+resolved the issues.
+
 ## Releases
 For a releases you need to have the jres for the platforms you want to build, e.g. Windows, Linux[32|64], OSX. You can put them at any place and refer to it in a file called jres.sbt with a content like
 
