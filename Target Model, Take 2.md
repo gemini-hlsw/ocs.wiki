@@ -1,6 +1,4 @@
 
-# Target Model Replacement, Take 2
-
 ```
   // XXX FIXME: Temporary, until nonsidereal support is implemented
 
