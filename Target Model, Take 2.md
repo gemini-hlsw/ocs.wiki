@@ -18,7 +18,7 @@ These are largely mechanical changes that can be done quickly using refactoring 
 
 We can immediately simplify the target API simply by running inspections and removing unused code, and redundant "convenience" methods.
 
-- Remove unused sidereal type `DegDegTarget`. [PR](https://github.com/gemini-hlsw/ocs/pull/126)
+- [PR](https://github.com/gemini-hlsw/ocs/pull/126) Remove unused sidereal type `DegDegTarget`. 
 - Remove unused methods on `SPTarget`, as well as `ITarget` and its subtypes, make things private/protected when possible,  and inline methods when appropriate; the intent is to reduce the number of entry points in the API.
 
 #### Remove "brightness" Property
@@ -156,7 +156,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
