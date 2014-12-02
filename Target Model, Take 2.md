@@ -146,6 +146,7 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 - Property-based tests for the above; there are a lot of corner cases with sexigesimal formats.
 - Add conic target types.
 - Make magnitude table a property of all targets (not just sidereal). Chad verified that this is what we want; they need not be time-varying for nonsidereal targets.
+- Remove `HorizonsInfo` from `SiderealTarget`; this was an over-generalization.
 
 #### PIO serializers for new model
 
