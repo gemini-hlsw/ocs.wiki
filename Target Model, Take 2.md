@@ -25,7 +25,7 @@ We can immediately simplify the target API simply by running inspections and rem
 
 There is an old and useless `brightness` property that we should simply remove. It is sent to the TCC but cannot possibly be used because it's an unstructured string.
 
-- Remove `brightness` from model, and remove associated editors. Add `To2015B` program updater to populate structured magnitudes based on brightness property when possible, and leave notes behind explaining what happened.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/162) Remove `brightness` from model, and remove associated editors. Add `To2015B` program updater to populate structured magnitudes based on brightness property when possible, and leave notes behind explaining what happened.
 - Add an `AP` band for apparent magnitude, for ephemeris-based targets coming from Phase I. Update `SpTargetFactory` to push this into Phase II target.
 - Update `TooTarget` to have a proper magnitude table and push it into the created Phase II targets. Will need to change servlet protocol and notify the authorities.
 
@@ -161,7 +161,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
