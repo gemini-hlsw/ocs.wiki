@@ -8,7 +8,7 @@
 Plan A (the violent and monolithic switchover from `ITarget` to `Target`) didn't go that well because I made some bad assumptions and didn't understand how a lot of things worked. This is old and terrible code. So now I have a much better idea of the order in which things should happen, so we can do it incrementally. Each of the bullet points below will end up being a distinct JIRA task, or at least a distinct PR.
 
 
-
+The old issue is OCSADV-154 but we need to make this more fine-grained and update the old PRs.
 
 ## 1. Initial OCS Prep
 
@@ -26,7 +26,7 @@ We can immediately simplify the target API simply by running inspections and rem
 There is an old and useless `brightness` property that we should simply remove. It is sent to the TCC but cannot possibly be used because it's an unstructured string.
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/162) Remove `brightness` from model, and remove associated editors. Add `To2015B` program updater to populate structured magnitudes based on brightness property when possible, and leave notes behind explaining what happened.
-- Add an `AP` band for apparent magnitude, for ephemeris-based targets coming from Phase I. Update `SpTargetFactory` to push this into Phase II target.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/168) Add an `AP` band for apparent magnitude, for ephemeris-based targets coming from Phase I. Update `SpTargetFactory` to push this into Phase II target.
 - Update `TooTarget` to have a proper magnitude table and push it into the created Phase II targets. Will need to change servlet protocol and notify the authorities.
 
 #### Document In/Out String Formats
