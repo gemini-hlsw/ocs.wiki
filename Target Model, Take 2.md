@@ -27,7 +27,7 @@ There is an old and useless `brightness` property that we should simply remove. 
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/162) Remove `brightness` from model, and remove associated editors. Add `To2015B` program updater to populate structured magnitudes based on brightness property when possible, and leave notes behind explaining what happened.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/168) Add an `AP` band for apparent magnitude, for ephemeris-based targets coming from Phase I. Update `SpTargetFactory` to push this into Phase II target.
-- Update `TooTarget` to have a proper magnitude table and push it into the created Phase II targets. Will need to change servlet protocol and notify the authorities.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/170) Update `TooTarget` to have a proper magnitude table and push it into the created Phase II targets. Will need to change servlet protocol and notify the authorities.
 
 #### Document In/Out String Formats
 
