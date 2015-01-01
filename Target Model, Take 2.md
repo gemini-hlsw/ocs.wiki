@@ -42,7 +42,7 @@ I have **not** worked through this stuff yet. Initially I was going to continue 
 ##### Convert uses of deprecated coordinate systems
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/172) Add conversion to change JNNNN and APPARENT to J2000 on import. Each is used only once, the former for engineering in GN-ENG20110920 and the latter for commissioning in GS-2007B-Q-235.
-- Add conversions to precess B1950 coordinates and proper motion to J2000. Precession code exists in old model but results should be spot-checked by scientists to verify.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/187) Add conversions to precess B1950 coordinates and proper motion to J2000. Precession code exists in old model but results should be spot-checked by scientists to verify.
 
 ##### Remove unused coordinate systems
 
@@ -161,7 +161,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
