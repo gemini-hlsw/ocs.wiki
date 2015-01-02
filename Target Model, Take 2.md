@@ -48,7 +48,7 @@ I have **not** worked through this stuff yet. Initially I was going to continue 
 
 These will have some UI fallout.
 
-- Remove unused sidereal target system B1950, BNNNN, JNNNN, and APPARENT.
+- Remove reference frames entirely; FK5/J2000 is the only one now.
 - Remove equinox-specific methods in `SPTarget` and `ITarget` hierarchy.
 
 #### Remove unsupported conic target systems.
