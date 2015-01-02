@@ -53,7 +53,22 @@ These will have some UI fallout.
 
 #### Remove unsupported conic target systems.
 
-Five of seven conic target types are unsupported, and are simply rendered into one of the two remaining types via UI trickery in the OT. 
+Five of seven conic target types are unsupported, and are simply rendered into one of the two remaining types via UI trickery in the OT. The translations are as follows:
+
+```
+Model to UI
+
+  ConicTarget.SystemType.ASA_MAJOR_PLANET "AsA Major Planet" ->
+  ConicTarget.SystemType.JPL_MAJOR_PLANET "JPL Major Planet" ->
+* NamedTarget.SystemType.SOLAR_OBJECT "Solar System Object"  -> MAJOR_PLANET "Solar System Object"
+
+  ConicTarget.SystemType.ASA_COMET "AsA Comet"               ->
+  ConicTarget.SystemType.MPC_COMET "MPC Comet"               -> 
+* ConicTarget.SystemType.JPL_MINOR_BODY "JPL Minor Body"     -> JPL_COMET "JPL Comet"
+
+  ConicTarget.SystemType.ASA_MINOR_PLANET "AsA Minor Planet" ->
+* ConicTarget.SystemType.MPC_MINOR_PLANET "MPC Minor Planet" -> JPL_MINOR_PLANET "JPL Minor Planet"
+```
 
 - Add upgrade conversions to remove these types from the science programs; conversion logic lives in `EdCompTargetList` and `NonSiderealTargetSupport`.
 - Remove unsupported types from the model and associated hacks from the OT.
