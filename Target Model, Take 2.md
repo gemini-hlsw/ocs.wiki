@@ -70,7 +70,7 @@ Model to UI
 * ConicTarget.SystemType.MPC_MINOR_PLANET "MPC Minor Planet" -> JPL_MINOR_PLANET "JPL Minor Planet"
 ```
 
-- Add upgrade conversions to remove these types from the science programs; conversion logic lives in `NonSiderealTargetSupport`. Remove unsupported types from the model and associated hacks from the OT.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/188) Add upgrade conversions to remove these types from the science programs; conversion logic lives in `NonSiderealTargetSupport`. Remove unsupported types from the model and associated hacks from the OT.
 
 #### Push Magnitudes into the Target model
 
