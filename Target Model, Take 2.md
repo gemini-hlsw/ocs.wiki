@@ -46,29 +46,11 @@ I have **not** worked through this stuff yet. Initially I was going to continue 
 
 ##### Remove unused coordinate systems
 
-These will have some UI fallout.
-
-- Remove reference frames entirely; FK5/J2000 is the only one now.
-- Remove equinox-specific methods in `SPTarget` and `ITarget` hierarchy.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/190) Remove reference frames entirely; FK5/J2000 is the only one now. Remove equinox-specific methods in `SPTarget` and `ITarget` hierarchy.
 
 #### Remove unsupported conic target systems.
 
 Five of seven conic target types are unsupported, and are simply rendered into one of the two remaining types via UI trickery in the OT. The translations are as follows:
-
-```
-Model to UI
-
-  ConicTarget.SystemType.ASA_MAJOR_PLANET "AsA Major Planet" ->
-  ConicTarget.SystemType.JPL_MAJOR_PLANET "JPL Major Planet" ->
-* NamedTarget.SystemType.SOLAR_OBJECT "Solar System Object"  -> MAJOR_PLANET "Solar System Object"
-
-  ConicTarget.SystemType.ASA_COMET "AsA Comet"               ->
-  ConicTarget.SystemType.MPC_COMET "MPC Comet"               -> 
-* ConicTarget.SystemType.JPL_MINOR_BODY "JPL Minor Body"     -> JPL_COMET "JPL Comet"
-
-  ConicTarget.SystemType.ASA_MINOR_PLANET "AsA Minor Planet" ->
-* ConicTarget.SystemType.MPC_MINOR_PLANET "MPC Minor Planet" -> JPL_MINOR_PLANET "JPL Minor Planet"
-```
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/188) Add upgrade conversions to remove these types from the science programs; conversion logic lives in `NonSiderealTargetSupport`. Remove unsupported types from the model and associated hacks from the OT.
 
@@ -175,7 +157,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
