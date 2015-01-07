@@ -29,10 +29,6 @@ There is an old and useless `brightness` property that we should simply remove. 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/168) Add an `AP` band for apparent magnitude, for ephemeris-based targets coming from Phase I. Update `SpTargetFactory` to push this into Phase II target.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/170) Update `TooTarget` to have a proper magnitude table and push it into the created Phase II targets. Will need to change servlet protocol and notify the authorities.
 
-#### Document In/Out String Formats
-
-- For all methods on `SPTarget`, `ITarget` and subtypes that consume or produce strings, add comments documenting the format of these strings, and especially which (if any) are ultimately sent to the TCC.
-
 #### Remove support for non-J2000 coordinate systems.
 
 There are now five coordinate systems supported in OCS, but J2000 is the only one that is actually supported (and it is used by literally 99.999% of our targets ... we have enough for that many digits of precision).
@@ -77,6 +73,10 @@ These operations are defined only for `HmsDegTarget` and otherwise fail in vario
 - Remove the now-unused methods from `SPTarget`.
 
 Same as above; this work can be committed to `develop` and ship with 15B
+
+#### Document In/Out String Formats
+
+- For all methods on `SPTarget`, `ITarget` and subtypes that consume or produce strings, add comments documenting the format of these strings, and especially which (if any) are ultimately sent to the TCC.
 
 #### Clean up Target Editor
 
