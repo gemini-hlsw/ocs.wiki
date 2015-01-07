@@ -50,7 +50,7 @@ I have **not** worked through this stuff yet. Initially I was going to continue 
 
 #### Remove unsupported conic target systems.
 
-Five of seven conic target types are unsupported, and are simply rendered into one of the two remaining types via UI trickery in the OT. The translations are as follows:
+Five of seven conic target types are unsupported, and are simply rendered into one of the two remaining types via UI trickery in the OT.
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/188) Add upgrade conversions to remove these types from the science programs; conversion logic lives in `NonSiderealTargetSupport`. Remove unsupported types from the model and associated hacks from the OT.
 
