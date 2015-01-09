@@ -59,8 +59,7 @@ Five of seven conic target types are unsupported, and are simply rendered into o
 
 Lots of code at this point is bifurcated as sidereal/non-sidereal but we want to discourage this specialization. So let's remove the `NonSiderealTarget` superclass and make code explicitly handle each of the three target types (since there will be two more when the new model arrives).
 
-- Merge `IHorizonsTarget` methods into `INonSiderealTarget`.
-- Merge `INonSiderealTarget` into `NonSiderealTarget`.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/193) Merge `IHorizonsTarget` methods into `INonSiderealTarget`. Merge `INonSiderealTarget` into `NonSiderealTarget`.
 - Push `NonSiderealTarget` down into `ConicTarget` and `NamedTarget`. This will require each `instanceof` check for `NonSiderealTarget` be inspected and fixed.
 - Remove `SystemName` and `SystemOption` notions from the target model. With the exception of the conic target, which still needs a discriminant, these will all be constants.
 
@@ -156,7 +155,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
