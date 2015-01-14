@@ -61,7 +61,7 @@ Lots of code at this point is bifurcated as sidereal/non-sidereal but we want to
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/193) Merge `IHorizonsTarget` methods into `INonSiderealTarget`. Merge `INonSiderealTarget` into `NonSiderealTarget`.
 - Push `NonSiderealTarget` down into `ConicTarget` and `NamedTarget`. This will require each `instanceof` check for `NonSiderealTarget` be inspected and fixed.
-- Remove `SystemName` and `SystemOption` notions from the target model. With the exception of the conic target, which still needs a discriminant, these will all be constants.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/198) Remove `CoordinateSystem` superclass. Remove `SystemName` and `SystemOption` notions from the target model. With the exception of the conic target, which still needs a discriminant, these will all be constants.
 
 #### Push proper motion out of `SPTarget`
 
