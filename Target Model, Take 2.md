@@ -80,7 +80,7 @@ Same as above; this work can be committed to `develop` and ship with 15B
 
 The target editor is going to need a lot of work, so we need to get it in a state where it can be understood a little better. We may end up rewriting the whole thing; this remains unclear. But we can certainly make small improvements now.
 
-- Remove index-based tables in `NonSiderealTargetSupport` (and elsewhere, if any) by using `enum` and maps rather than index-aligned arrays.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/205) Remove index-based tables in `NonSiderealTargetSupport` (and elsewhere, if any) by using `enum` and maps rather than index-aligned arrays.
 - Run inspections on `EdCompTargetList`; remove unused code; and aggressively repair things that are stupid.
 
 #### Prepare target editor for new types
