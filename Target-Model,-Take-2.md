@@ -68,7 +68,7 @@ Lots of code at this point is bifurcated as sidereal/non-sidereal but we want to
 These operations are defined only for `HmsDegTarget` and otherwise fail in various ways.
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/208) Remove tracking effective wavelength. It is unused.
-- Get rid of stringly PM operations on `SPTarget`; change to `Double`.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/210) Get rid of stringly PM operations on `SPTarget`; change to `Double`.
 - Remove all calls to proper-motion operations from `SPTarget`; instead force client code to ensure that it is dealing with an `HmsDmsTarget`.
 - Remove the now-unused methods from `SPTarget`.
 
@@ -157,7 +157,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
