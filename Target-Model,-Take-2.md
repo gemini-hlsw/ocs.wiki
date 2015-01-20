@@ -63,10 +63,12 @@ Lots of code at this point is bifurcated as sidereal/non-sidereal but we want to
 - Push `NonSiderealTarget` down into `ConicTarget` and `NamedTarget`. This will require each `instanceof` check for `NonSiderealTarget` be inspected and fixed.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/198) Remove `CoordinateSystem` superclass. Remove `SystemName` and `SystemOption` notions from the target model. With the exception of the conic target, which still needs a discriminant, these will all be constants.
 
-#### Push proper motion out of `SPTarget`
+#### Clean up proper motion and clean out of `SPTarget`
 
 These operations are defined only for `HmsDegTarget` and otherwise fail in various ways.
 
+- [PR](https://github.com/gemini-hlsw/ocs/pull/208) Remove tracking effective wavelength. It is unused.
+- Get rid of stringly PM operations on `SPTarget`; change to `Double`.
 - Remove all calls to proper-motion operations from `SPTarget`; instead force client code to ensure that it is dealing with an `HmsDmsTarget`.
 - Remove the now-unused methods from `SPTarget`.
 
@@ -155,7 +157,6 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
 
 
