@@ -70,6 +70,7 @@ These operations are defined only for `HmsDegTarget` and otherwise fail in vario
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/208) Remove tracking effective wavelength. It is unused.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/210) Get rid of stringly PM operations on `SPTarget`; change to `Double`.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/225) Remove mutators unrelated to proper motion.
 - Remove all calls to proper-motion operations from `SPTarget`; instead force client code to ensure that it is dealing with an `HmsDmsTarget`.
 - Remove the now-unused methods from `SPTarget`.
 
