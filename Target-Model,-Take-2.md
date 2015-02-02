@@ -53,8 +53,8 @@ Five of seven conic target types are unsupported, and are simply rendered into o
 #### Push Magnitudes into the Target model
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/192) Add magnitude table to `ITarget` (perhaps by just making it into a `class`) and add delegates for `SPTarget` methods.
-- [PR](https://github.com/gemini-hlsw/ocs/pull/218) Inline `SPTarget` delegate methods so client code is using the target directly, and remove now-unused methods from `SPTarget`. **Oops, can't finish this because SPTarget has property change list that responds to the setters. Will add another PR at some point.**
-- [PR](https://github.com/gemini-hlsw/ocs/pull/225) Finish change above by externalizing change event propagation.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/218) Inline `SPTarget` delegate methods so client code is using the target directly, and remove now-unused methods from `SPTarget`. (Done for getters, not for mutators).
+- [PR](https://github.com/gemini-hlsw/ocs/pull/225) Finish change for mutators above by externalizing change event propagation.
 
 #### Simplify ITarget Hierarchy
 
