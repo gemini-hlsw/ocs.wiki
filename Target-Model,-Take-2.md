@@ -54,6 +54,7 @@ Five of seven conic target types are unsupported, and are simply rendered into o
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/192) Add magnitude table to `ITarget` (perhaps by just making it into a `class`) and add delegates for `SPTarget` methods.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/218) Inline `SPTarget` delegate methods so client code is using the target directly, and remove now-unused methods from `SPTarget`. **Oops, can't finish this because SPTarget has property change list that responds to the setters. Will add another PR at some point.**
+- [PR](https://github.com/gemini-hlsw/ocs/pull/225) Finish change above by externalizing change event propagation.
 
 #### Simplify ITarget Hierarchy
 
@@ -70,7 +71,6 @@ These operations are defined only for `HmsDegTarget` and otherwise fail in vario
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/208) Remove tracking effective wavelength. It is unused.
 - [PR](https://github.com/gemini-hlsw/ocs/pull/210) Get rid of stringly PM operations on `SPTarget`; change to `Double`.
-- [PR](https://github.com/gemini-hlsw/ocs/pull/225) Remove mutators unrelated to proper motion.
 - Remove all calls to proper-motion operations from `SPTarget`; instead force client code to ensure that it is dealing with an `HmsDmsTarget`.
 - Remove the now-unused methods from `SPTarget`.
 
@@ -159,5 +159,4 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
 
