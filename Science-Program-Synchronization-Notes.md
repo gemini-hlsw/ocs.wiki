@@ -39,7 +39,9 @@ to a counter representing the number of edits that have been made to the node
 in that instance of the program.  This map is called `NodeVersions`, which is
 a type alias defined as
 
+````scala
     type NodeVersions = VersionVector[LifespanId, java.lang.Integer]
+````
 
 where `VersionVector` is basically a `Map` with some convenience for
 incrementing the edit counters and synchronizing and comparing
@@ -81,7 +83,9 @@ in this way is done to indicate that all the changes in the corresponding nodes 
 If you take an entire program and create a `Map` of `Map`s, where the key is an
 `SPNodeKey` and the values are `NodeVersions`, you get a `VersionMap` which is
 
+````scala
     type VersionMap = Map[SPNodeKey, NodeVersions]
+````
 
 The `VersionMap` and its contained `NodeVersions` are integral to the merge
 algorithm.
@@ -171,7 +175,9 @@ with the current `VersionMap` of the local program along with a listing of
 all deleted program nodes.  This algorithm is defined in `ProgramDiff.compare`
 which has the signature:
 
+````scala
     def compare(p: ISPProgram, vm: VersionMap, removed: Set[SPNodeKey]): MergePlan
+````
 
 Here the `ISPProgram` is the copy in the remote ODB while the `VersionMap`
 and set of deleted `SPNodeKey` correspond to the version in the local ODB.
@@ -220,6 +226,20 @@ between the local and remote copies when determining whose version of a
 science program should be used.  It also synchronizes the `NodeVersions` so
 that any changes eventually going back to the remote version of the
 program will be strictly newer.
+
+The algorithm is implemented in the `PreliminaryMerge` object, in the `merge`
+function which has signature
+
+````scala
+    def merge(mc: MergeContext): MergePlan
+````
+
+The `MergeContext` groups information and calculations performed on the
+remote program diff `MergePlan` along with data from the local program.
+For example, it holds a map from `SPNodeKey` to `ISPNode` for all local
+program nodes for convenient access.  The result of the algorithm is the
+so-called "preliminary" `MergePlan` which is further refined in
+subsequent steps.
 
 #### Remote Preference
 
