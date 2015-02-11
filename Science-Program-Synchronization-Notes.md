@@ -62,7 +62,7 @@ compared and are said to be conflicting.  To simplify all of this,
 a `VersionComparison` trait with `Same`, `Newer`, `Older`, and `Conflicting`
 case objects is provided.
 
-![](NodeVersionsCompare.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/NodeVersionsCompare.png)
 
 ### Synchronizing `NodeVersions`
 
@@ -70,7 +70,7 @@ When two `NodeVersions` instances are synchronized the combined result has
 the highest edit counter for all the entries in either side.  An example
 should make this clear.
 
-![](NodeVersionsSync.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/NodeVersionsSync.png)
 
 Incorporating the edit counters of one `NodeVersions` instance into another
 in this way is done to indicate that all the changes in the corresponding nodes have been accounted for in the merged program node.
@@ -97,7 +97,7 @@ local program to create a new `MergePlan` which can then be applied to update
 both the local and remote programs.  The `MergePlan` includes a `Set` of
 `Missing` elements and a `scalaz.Tree[MergeNode]`.
 
-![](MergePlan.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/MergePlan.png)
 
 `Missing` elements track science program nodes that are not present in
 program, either because they have been deleted or because they have never
@@ -119,7 +119,7 @@ their so-called "data object". Since observations carry an observation number
 that doesn't appear in the data object, `Modified` nodes also have a
 `NodeDetail` element which, for observations, specifies the observation number.
 
-![](MergeNode.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/MergeNode.png)
 
 > Instead of the whole mini `NodeDetail` hierarchy we could get by with a
 > simple `Option[Int]` which would be defined for observations and `None` for
@@ -134,7 +134,7 @@ program node.  In the example the Group node is `Unmodified` so it becomes
 a leaf in the `MergeNode` tree.  Nothing in the Group or below will be
 touched by the merge process.
 
-![](MergeTree.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/MergeTree.png)
 
 ## Synchronization Steps
 
@@ -153,7 +153,7 @@ white boxes are processing steps.  Yellow is used to indicate the remote
 program or data primarily derived from the remote program.  Blue is used
 for the local program and green represents a combination of the two.
 
-![](Overview.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/Overview.png)
 
 ### 1. Remote Program Diff
 
@@ -164,7 +164,7 @@ transform it into a copy of the remote version, but that isn't the goal of
 this step.  Instead the resulting `MergePlan` is manipulated in subsequent
 steps to produce a combined version of the program.
 
-![](ProgramDiff.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ProgramDiff.png)
 
 In order to produce the differences, the remote program must be provided
 with the current `VersionMap` of the local program along with a listing of
@@ -227,7 +227,7 @@ In cases where there is disagreement about where a node should be placed, the
 remote version is given preference.  For example, consider a science program
 *p* with three groups, *g1*, *g2*, and *g3*.  Group *g1* has a note *n*.
 
-![](ConflictingMoves.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ConflictingMoves.png)
 
 Now the remote copy of the program is edited to move the note to *g2* while the
 local copy of the program is edited to move *n* to *g3*.  Comparing the
@@ -253,7 +253,7 @@ Consider a program with a single group containing two notes, *n1* and *n2*.
 Assume that the group is deleted in the remote program, along with the two
 notes it contains.  Meanwhile locally the first note, *n1* is edited.
 
-![](ResurrectedNote.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ResurrectedNote.png)
 
 Here the program version information indicates that *p* is older in the local
 version since the group it contains was deleted remotely.  However since the
@@ -265,7 +265,7 @@ Now consider a similar starting point where, again, the group *g* is deleted
 in the remote program.  In this case however we edit the group itself in the
 local version of the program.
 
-![](ResurrectedGroup.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ResurrectedGroup.png)
 
 Here because the group is newer it is kept along with its child nodes, *n1*
 and *n2*, despite the fact that they have not been edited.  The rule being
@@ -281,7 +281,7 @@ Unfortunately this does not always work out so nicely.  Consider another
 starting program with a note *n* and group *g*.  The group is deleted
 remotely while locally the note is moved into the group.
 
-![](ConfusingMerge.png)
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ConfusingMerge.png)
 
 Here we find that the program node *p* has conflicting edits.  The deletion
 of the group updated the edit counter for the remote instance while moving
@@ -308,6 +308,5 @@ For that reason, another step is required to clean up the preliminary
 ### 4. Local Application
 
 ### 5. Remote Application
-
 
 
