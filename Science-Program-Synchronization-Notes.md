@@ -325,8 +325,59 @@ For that reason, another step is required to clean up the preliminary
 
 ### 3. Corrections
 
-### 4. Local Application
+### 4. Application, Client/Server
 
-### 5. Remote Application
+`MergePlan` application refers to the process of applying the updates
+described by a `MergePlan` to a science program.  The application itself is
+straightforward.  First nodes the `Tree[MergeNode]` are matched up with the
+corresponding science program nodes in the program, creating new empty science
+program nodes where necessary.  Next the data object and child lists in the
+tree nodes are used to mutate the science program nodes accordingly.
 
+Of course in order to calculate a `MergePlan` and update merged programs
+remotely, we need to define an API for communicating with remote `Peer`s.
+This is done in `VcsService`, which offers the low-level API for sending
+information between peers.  Note that the `Stream` used by `scalaz.Tree` is
+not `Serializable` so we provide a `MergePlan.Transport` format based on
+`List`.
 
+`VcsService` defines its operations with result types wrapped in `TryVcs`, 
+which is a type alias for a `scalaz.\/` with the left value bound to
+`VcsFailure`.  `VcsFailure` is simply an enumeration of possible failure
+cases.
+
+````scala
+  type TryVcs[A] = VcsFailure \/ A
+````
+
+Applying updates necessarily involves mutation since the science program
+itself is horribly mutable. To get a handle on the mutation, we further wrap
+the `TryVcs` in a `scalaz.Task` which allows us to gather up all the mutations
+in a single function to run at the convenience of the caller.  This is a
+`VcsAction` which is defined as
+
+````scala
+  type VcsAction[+A] = EitherT[Task, VcsFailure, A]
+````
+
+An `unsafeRun` method is provided to actually run the task and map any
+exceptions to a `VcsFailure`.  This is done in the same thread as the caller
+but the caller is free to work with the `Task` directly and execute the action
+in the background.
+
+The following picture illustrates the remainder of the classes involved in the
+VCS client/server interaction.
+
+![](https://github.com/gemini-hlsw/ocs/wiki/sync/ClientServer.png)
+
+At the top is `Vcs` itself, which is intended to be the entry point for
+high-level clients like the OT.  It is published as an OSGi service for
+convenient consumption.  `Vcs` makes use of a `VcsServer` for performing
+access-controlled locking reads and writes to programs.  It communicates
+with the remote peer over trpc via the `VcsService` interface.
+
+`VcsServer` publishes a `SecureVcsService` implementation to trpc (via an
+OSGi service of course).  Technically, this is done by registering a
+`SecureServiceFactory[VcsService]` rather than a single instance of
+`SecureVcsService` so that it may be created with the appropriate principal
+set from the remote caller.
