@@ -86,7 +86,7 @@ The target editor is going to need a lot of work, so we need to get it in a stat
 
 #### Prepare target editor for new types
 
-- Change editor UI to make sidereal, named, comet, and minor planet modes distinct, rather than the latter three being "flavors" of nonsidereal target. It will probably make sense to get rid of the generic and stupid nonsidereal editor since there are only three cases now.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/330) Change editor UI to make sidereal, named, comet, and minor planet modes distinct, rather than the latter three being "flavors" of nonsidereal target. It will probably make sense to get rid of the generic and stupid nonsidereal editor since there are only three cases now.
 
 
 
@@ -156,4 +156,3 @@ Copy the PIT model in to `spModel.core` and then update as follows:
 
 - Implement `TargetConfig` for new target model.
 - Test that configs for converted targets are identical to originals.
-
