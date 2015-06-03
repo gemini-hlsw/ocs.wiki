@@ -247,6 +247,7 @@ At this point we have `ocs-master` with the series of commits that were performe
 
 where `e93f275` is the reference to the previous release commit.  At this point you can push the change to `central` and then tag it with:
 
+    git push central ocs-master
     git tag -a 2015B.1.1.1  # for example, for release 2015B.1.1.1
     git push central 2015B.1.1.1
 
