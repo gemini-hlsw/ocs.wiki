@@ -217,6 +217,39 @@ Make sure that your commit messages reference the corresponding JIRA issue if th
 
 JIRA has been configured to show commits to our repository if you're viewing an issue with commits that reference it.
 
+### Updating Master
+
+The master branch should always be behind develop and should merge cleanly at the end of the semester. Unfortunately that may not always be the case.  Basically we want to do whatever edits are necessary to the master branch to make it match the release branch (or develop branch if no release branch was created).  There is a merge strategy called "ours" that resolves all issues with "our" version.  Unfortunately there isn't a "theirs" strategy which is what we need here to take the master to the current state of develop.  So if you find conflicts trying to merge the semester's changes, you can effectively achieve a merge with the develop or release branch state as if `git merge -s theirs` existed with the [following sequence][merge theirs]:
+
+    git checkout ocs-master # for example, for the ocs-master branch
+    git log # and take note of the last commit reference, say e93f275
+
+    # Advance ocs-master without changing its content.
+    git merge -s ours develop # or the release branch if there is one
+
+    # Change working tree and index to desired content.
+    # --detach ensures develop will not move when doing the reset in the next step
+    git checkout --detach develop
+
+    # Move HEAD to ocs-master without changing contents of the working tree and index.
+    git reset --soft ocs-master
+
+    # attach HEAD to ocs-master
+    # This ensures ocs-master will move when doing 'commit --amend'.
+    git checkout ocs-master
+
+    # Change content of merge commit to current index (i.e. content of develop)
+    git commit --amend -C HEAD
+
+At this point we have `ocs-master` with the series of commits that were performed since the previous release.  Since that can be 100s of commits that we don't want to see again in `ocs-master` you can squash them all into one big release commit with
+
+    git reset --soft e93f275 && git commit
+
+where `e93f275` is the reference to the previous release commit.  At this point you can push the change to `central` and then tag it with:
+
+    git tag -a 2015B.1.1.1  # for example, for release 2015B.1.1.1
+    git push central 2015B.1.1.1
+
 
 [gemini-hlsw]: https://github.com/gemini-hlsw
 [git book]: http://git-scm.com/book
@@ -225,4 +258,4 @@ JIRA has been configured to show commits to our repository if you're viewing an 
 [pull requests]: https://help.github.com/articles/using-pull-requests
 [setting up]: https://github.com/gemini-hlsw/ocs-test/wiki/OcsDevelopmentSetup
 [network]: https://github.com/gemini-hlsw/ocs/network
-
+[merge theirs]: http://stackoverflow.com/a/27338013
