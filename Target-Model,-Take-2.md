@@ -93,16 +93,16 @@ The target editor is going to need a lot of work, so we need to get it in a stat
 
 These items are more involved. In the new model coordinates are always time-varying, so we need to prepare for this.
 
-#### Proper Support for Conic Targets
+#### ~~Proper Support for Conic Targets~~
 
-We can't stop supporting conic targets because there are simply too many in the database, but our "support" is nonsensical. We have the conic parameters but don't have code to solve the equations, so instead we just ask the PI to supply one point for use in the TPE, which also displays ephemeris elements, if it can find the target in horizons. There is nothing that ensures the conic parameters are consistent with either horizons or the `validAt` point. 
+~~We can't stop supporting conic targets because there are simply too many in the database, but our "support" is nonsensical. We have the conic parameters but don't have code to solve the equations, so instead we just ask the PI to supply one point for use in the TPE, which also displays ephemeris elements, if it can find the target in horizons. There is nothing that ensures the conic parameters are consistent with either horizons or the `validAt` point.~~ 
 
-Originally I was going to leave this as-is, but I would prefer to fix it properly. I don't want special-case code for legacy conic targets.
+~~Originally I was going to leave this as-is, but I would prefer to fix it properly. I don't want special-case code for legacy conic targets.~~
 
-- Write scala code to solve the conic equations; we will reuse this in the new model. Kepler figured this out in 1609 so it seems like we should be able to do it.
-- Leave `validAt` date for now, but compute its value. Remove coordinate setters.
-- Replace Horizons stuff in editor/TPE with computed values.
-- Remove horizons-related information and methods from `ConicTarget`.
+- ~~Write scala code to solve the conic equations; we will reuse this in the new model. Kepler figured this out in 1609 so it seems like we should be able to do it.~~
+- ~~Leave `validAt` date for now, but compute its value. Remove coordinate setters.~~
+- ~~Replace Horizons stuff in editor/TPE with computed values.~~
+- ~~Remove horizons-related information and methods from `ConicTarget`.~~
 
 #### Prepare for time-varying coordinates
 
