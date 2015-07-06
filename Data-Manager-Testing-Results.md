@@ -28,7 +28,7 @@ Notes and results from the Data Manager test session on July 6, 2015 at Gemini S
 
 * _Copy (s)_ - How long the copy takes, in seconds.
 
-* _Elapse (m:ss)_ - Time between dataset end and dataset appearance in "dataflow".
+* _Elapse (m:ss)_ - Time between Dataset End event from seqexec and dataset appearance in "dataflow".  This includes whatever overhead is involved in having the DHS write the dataset to disk as well as the delay between poll periods and the copy time itself.
 
 <table>
 <caption>Datasets for GS-CAL20150706-1 / S20150706S</caption>
