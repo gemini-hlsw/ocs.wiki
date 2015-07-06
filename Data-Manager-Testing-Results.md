@@ -14,6 +14,8 @@ Notes and results from the Data Manager test session on July 6, 2015 at Gemini S
 ### Timing Results
 * It takes up to 25 seconds to do a full scan of the “dataflow” working directory looking for random new datasets but only a bit over 1 second to do a full scan of the dhs directory.  Of course it is the “active set” scan of expected next datasets we’re more concerned with.
 
+* The copy time is quick once the dataset appears in the DHS directory.  When there is a delay much longer than the 5 second active set poll period, it is a delay waiting for the DHS to write the dataset to disk.
+
 <table>
 <caption>Datasets for GS-CAL20150706-1 / S20150706S</caption>
 <tr>
