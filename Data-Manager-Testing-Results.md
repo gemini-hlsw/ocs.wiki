@@ -16,6 +16,20 @@ Notes and results from the Data Manager test session on July 6, 2015 at Gemini S
 
 * The copy time is quick once the dataset appears in the DHS directory.  When there is a delay much longer than the 5 second active set poll period, it is a delay waiting for the DHS to write the dataset to disk.
 
+* _Label_ - Dataset Label as seen in the OT (prefixed with GS-CAL20150706-1-).
+
+* _File_ - FITS file name (prefixed with S20150706S and with `.fits` suffix).
+
+* _End Dataset_ - The time at which that the seqexec sends the end dataset event.
+
+* _Found_ - When the poller first sees the file on disk in the dhs directory.
+
+* _Copy Comp._ - The timestamp logged when the file has been successfully copied from "dhs" to "dataflow".
+
+* _Copy (s)_ - How long the copy takes, in seconds.
+
+* _Elapse (m:ss)_ - Time between dataset end and dataset appearance in "dataflow".
+
 <table>
 <caption>Datasets for GS-CAL20150706-1 / S20150706S</caption>
 <tr>
