@@ -8,6 +8,7 @@ Notes and results from the Data Manager test session on July 6, 2015 at Gemini S
 
 * "dhs" directory polling is done in a separate timer task which runs in a separate thread and only worries about copying raw datasets to the working "dataflow" directory.  I had thought perhaps the limit of 10 worker threads which was introduced due to a limit on the number of remote connections accepted by the GSA base facility machines might be introducing a delay but that doesn't seem to be the case.
 
+* Full scan period every 2 minutes.  Active scan of expected next datasets poll period is 5 seconds.  First datasets of the night are picked up by full scan and subsequent ones should be found by the active scan.
 
 
 ### Timing Results
@@ -16,7 +17,7 @@ Notes and results from the Data Manager test session on July 6, 2015 at Gemini S
 <table>
 <caption>Datasets for GS-CAL20150706-1 / S20150706S</caption>
 <tr>
-<th>Label</th> <th>File</th> <th>End Dataset</th> <th>Found</th> <th>Copy Complete</th> <th>Copy (s)</th> <th>Elapsed (m:ss)</th> <th>Notes</th>
+<th>Label</th> <th>File</th> <th>End Dataset</th> <th>Found</th> <th>Copy Comp.</th> <th>Copy (s)</th> <th>Elapse (m:ss)</th> <th>Notes</th>
 </tr>
 <tr>
 <td>001</td><td>0002</td><td>11:45:26</td><td>11:47:25</td><td>11:47:31</td><td>5.7</td><td>2:05</td><td>Picked up by full scan.</td>
