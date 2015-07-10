@@ -91,67 +91,46 @@ The target editor is going to need a lot of work, so we need to get it in a stat
 
 ## 2. Advanced OCS Prep
 
-These items are more involved. In the new model coordinates are always time-varying, so we need to prepare for this.
+These items are more involved. In the new model everything is immutable and coordinates are always time-varying, so we need to prepare for this.
 
-#### ~~Proper Support for Conic Targets~~
+#### Prepare for Immutable Targets
 
-~~We can't stop supporting conic targets because there are simply too many in the database, but our "support" is nonsensical. We have the conic parameters but don't have code to solve the equations, so instead we just ask the PI to supply one point for use in the TPE, which also displays ephemeris elements, if it can find the target in horizons. There is nothing that ensures the conic parameters are consistent with either horizons or the `validAt` point.~~ 
+- Remove public mutators from `ITarget`; move them to `SPTarget`, where the implementation will eventually swap targets out rather than mutate in-place.
 
-~~Originally I was going to leave this as-is, but I would prefer to fix it properly. I don't want special-case code for legacy conic targets.~~
+#### Promote `SchedulingBlock`
 
-- ~~Write scala code to solve the conic equations; we will reuse this in the new model. Kepler figured this out in 1609 so it seems like we should be able to do it.~~
-- ~~Leave `validAt` date for now, but compute its value. Remove coordinate setters.~~
-- ~~Replace Horizons stuff in editor/TPE with computed values.~~
-- ~~Remove horizons-related information and methods from `ConicTarget`.~~
+The `SchedulingBlock` on `SPObservation` will be the basis for most time-based coordinate lookups, so we need to make it available.
 
-#### Prepare for time-varying coordinates
+- Make an `Option[SchedulingBlock]` available in common contexts where coordinates are used.
+- Make the editor visible in all cases.
+- Add P2 check requiring that a scheduling block be provided for observations containing nonsidereal targets.
 
-This one is rough.
+#### Prepare for Unavailable Coordinates
 
-- Add time-varying variants of all coordinate getters that return an `Option`.
-- Change all client code to use time-varying getters **and** to handle the possibility of empty coordinates. **This is potentially complex because we need to decide which time to pass, and OCS has been using zero for missing coordinates up until now (and special-casing zero in places, probably)**. We may want to add something to the target that specifies how the default date should be computed. Needs some thought. We originally considered using (a) the `validAt` date if any, then (b) the start of the `schedulingBlock`, if any, then (c) the midpoint of the program semester, then (d) the epoch of the target, then (e) J2000.0 ... but this seems too complicated to me. I think we might want something in the TPE that indicates the date range(s) where we know the coordinates, and a way to select a point.
-- Remove now-unused methods.
-- Remove `validAt` date for conic targets.
+- Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information.
+- Update existing calls to use new API, coping with missing coordinates in each case. So far this doesn't look too bad but it will be a multi-step task.
+- Add P2 check requiring that coordinates are available for the entire scheduling block.
+- Remove old API.
 
+## 4. Finish Core Target Model
 
+- Remove `ConicTarget` types; we are dropping support. Existing ones will become 1-point ephemeris targets.
+- Update ephemeris model to allow easy slicing and comparison.
+- PIO serializers for new model.
+- `TargetConfig` for new model.
 
+## 5. The Big Switch
 
-## 3. Prepare the PIT
+This is still rough. Once we start this it must be completed, so if we're not at this point by early September we may need to hold off until 16B.
 
-#### Mutable ⟷ Immutable Translation
-
-- Create a typeclass for translation between schema-generated and immutable types. Due to the unfortunate need to pass a `Namer` this can't just be `scalaz.Iso`.
-- Create instances for all pairs of types, and change serializing code to use these instances rather than factory and `.mutable` methods in the model.
-- Remove now-unused methods.
-
-
-
-
-
+- Refactor old model to look as much like new model as possible.
+- Created PIO-level import conversions from old model.
+- Add a new `Target` member to the `SPTarget` and incrementally refactor code to use the new target. Code will continue to compile but will behave strangely in the interim. Construct a test plan on the fly.
 
 
+## 6. TCS Integration
 
-## 4. Construct Core Target Model
+This is likely to be a 16B feature. Basically we want to write out `.eph` files when an observation is enqueued, based on data in the ODB.
 
-The PIT model isn't quite adequate but it's close. So we need to make some updates there. Much of this work is done.
 
-#### Extract Core Target Model
 
-Copy the PIT model in to `spModel.core` and then update as follows:
-
-- Remove references to mutable structures (this will be replaced with a typeclass in PIT).
-- Expand `Coordinates` to support distinct `RA` and `Dec` with shared underlying `Angle` type, with parsing and formatting.
-- Property-based tests for the above; there are a lot of corner cases with sexigesimal formats.
-- Add conic target types.
-- Make magnitude table a property of all targets (not just sidereal). Chad verified that this is what we want; they need not be time-varying for nonsidereal targets.
-- Remove `HorizonsInfo` from `SiderealTarget`; this was an over-generalization.
-
-#### PIO serializers for new model
-
-- Conversions from old model serial structure.
-- Serializers for new model.
-
-#### TCC serializer
-
-- Implement `TargetConfig` for new target model.
-- Test that configs for converted targets are identical to originals.
