@@ -95,13 +95,13 @@ These items are more involved. In the new model everything is immutable and coor
 
 #### Prepare for Immutable Targets
 
-- Remove public mutators from `ITarget`; move them to `SPTarget`, where the implementation will eventually swap targets out rather than mutate in-place.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/498) Remove public mutators from `ITarget`; move them to `SPTarget`, where the implementation will eventually swap targets out rather than mutate in-place.
 
 #### Promote `SchedulingBlock`
 
 The `SchedulingBlock` on `SPObservation` will be the basis for most time-based coordinate lookups, so we need to make it available.
 
-- Make an `Option[SchedulingBlock]` available in common contexts where coordinates are used.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/500) Make an `Option[SchedulingBlock]` available in common contexts where coordinates are used.
 - Make the editor visible in all cases.
 - Add P2 check requiring that a scheduling block be provided for observations containing nonsidereal targets.
 
