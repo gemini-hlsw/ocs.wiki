@@ -6,3 +6,6 @@ This document contains initial thoughts about changes to the sequence model and 
 
 * Allow multiple sequence nodes per observation.
 
+![flattened.png](seqModelGoals/flattened.png)
+
+* Internally each sequence becomes a simple list of steps, so there is no need to generate it every time it is needed.  The UI will be a challenge.
