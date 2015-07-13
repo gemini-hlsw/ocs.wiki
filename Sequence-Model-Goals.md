@@ -100,6 +100,8 @@ This document contains initial thoughts about changes to the sequence model and 
 
 * Once part of a multi-step GCAL is started, the notion of "smart" goes away and the current state of the expansion is kept as normal sequence steps.
 
+* Similarly, if the user should edit a smart GCAL expansion (multi-step or not) it also loses its intelligence and becomes an ordinary manual calibration step.
+
 ## Implementation Notes
 
 ### Storage and Sync
