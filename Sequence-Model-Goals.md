@@ -1,4 +1,4 @@
-This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but the hope is that this will provide a starting point for discussing and refining our goals.
+This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but the hope is that this will provide a starting point for discussing and refining our goals.  WARNING: this writing is pretty much stream of consciousness. 
 
 ## Overview
 
@@ -60,6 +60,8 @@ This document contains initial thoughts about changes to the sequence model and 
 
 * Sequence Planning would have two views / editors.  A sequence table somewhat like the one we enjoy today and a loop hierarchy editor as well.  I believe we can go back and forth between the two.
 
+### Sequence Table
+
 * The sequence table shows a row per dataset.  Columns appear for every parameter that differs across the sequence.  Parameters that never change are not shown in the table.
 
 * Select a row and you can edit the configuration for that step arbitrarily.  Hopefully just a simple property sheet look for all instruments.
@@ -78,6 +80,8 @@ This document contains initial thoughts about changes to the sequence model and 
 
 ![p2Check.png](seqModelGoals/p2Check.png)
 
+### Sequence Loops
+
 * Initially creating a sequence or doing major edits may be easier to do with a nested-loop view like we have today.
 
 ![nestedLoop.png](seqModelGoals/nestedLoop.png)
@@ -87,3 +91,40 @@ This document contains initial thoughts about changes to the sequence model and 
 * For partially executed sequences, the loop structure might get a bit convoluted since the already executed steps would not be included.
 
 * This is not stored anywhere and doesn't appear in the science program tree view. Rather, you switch between the table view and the nested loop view.
+
+### Smart GCAL
+
+* The UI doodles above deptict a "Night Baseline GCAL" row and show how that expands to two steps.
+
+* The expansion will change as the GCAL node is moved around in the table (or in general as changes are made to the row that preceed it.)
+
+* Once part of a multi-step GCAL is started, the notion of "smart" goes away and the current state of the expansion is kept as normal sequence steps.
+
+## Implementation Notes
+
+### Storage and Sync
+
+* Just like today's obslog node, the new Sequence node will feature a mix of values that are user-editable and values that should only be assigned in the server while executing the sequence.
+
+* I think the solution to keeping this reasonable will be to maintain two program nodes per Sequence (though the OT will show them as one node).  This is exactly the same thing we do for today's Observing Log node.
+
+  * One node contains items edited only on the server.  This would be the seqexec events and data manager attributes (File State for example).
+
+  * The other node contains the user-editable sequence, QA State, comments, etc.  In the UI itself, steps will move from the planning area up to the log area but this need not imply that the sequence itself be modified.  The UI will know which steps to show in the log because we'll have events for those and dataset filename etc. information.
+
+* Special-case sync logic is a must.
+
+  * Changes to the configuration of datasets that have already been executed or started will be ignored (?) in the sync.  The UI of course will not present the user with the option of editing observed step configuration but the sync should enforce this anyway.  For one thing, a user can edit a sequence offline and later find that it has already been executed.
+
+  * I believe we should track a vector-clock for each dataset, but kept within the user-editable sequence node itself to keep the program version map from getting out of hand.
+
+  * A vector-clock for the sequence as a whole is needed as well.
+
+  * We'll need a UI for resolving sync conflicts on a dataset-by-dataset basis.
+
+
+
+
+
+
+
