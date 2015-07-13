@@ -1,5 +1,7 @@
 This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but the hope is that this will provide a starting point for discussing and refining our goals.
 
+## Overview
+
 * _Flatten_ the entire sequence hierarchy into a single node.
 
 * Combine instrument, obslog, sequence, and at least part of the seqexec UI into a "Sequence" node.
@@ -20,4 +22,8 @@ This document contains initial thoughts about changes to the sequence model and 
   * Multiple sequences per observation.
   * And/or logic.
   * Seqexec controls.
+
+## Sequence Node UI
+
+![sequenceNodeUI.png](seqModelGoals/sequenceNodeUI.png)
 
