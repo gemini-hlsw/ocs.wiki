@@ -12,7 +12,7 @@ This document contains initial thoughts about changes to the sequence model and 
 
 * Internally each sequence becomes a simple list of steps, so there is no need to generate it every time it is needed.  The UI will be a challenge.
 
-* And/or logic between sequence eventually?  Then not needed between observations?
+* And/or logic between Sequence nodes eventually?  Then not needed between observations?
 
 * Need a way of identifying sequences in order to queue them.  What is the impact on the QPT?  How is planned time computed?  What about observation status if some sequences are complete and others not?  Many issues to work out.
 
