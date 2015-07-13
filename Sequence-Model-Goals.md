@@ -124,7 +124,7 @@ This document contains initial thoughts about changes to the sequence model and 
 
   * We'll need a UI for resolving sync conflicts on a dataset-by-dataset basis.
 
-
+* Just as for today's obslog node, we will have to poll for updates to the server-only sequence node.  Using the planned time information, we know how long each dataset is expected to take so that gives us a good clue about when we should be especially eager for an update from the server vs when we should be able to wait a bit longer.
 
 
 
