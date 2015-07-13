@@ -25,5 +25,12 @@ This document contains initial thoughts about changes to the sequence model and 
 
 ## Sequence Node UI
 
+* Roughly, a "Sequence" node could be divided into 3 areas:
+  1. Sequence Log - today's "Observing Log"
+  2. Sequence Execution - current dataset being observed (if any)
+  3. Sequence Planning - where remaining steps are configured
+
+* THe Sequence Log appears once you first slew to the target or in general whenever an event from the seqexec is received for that sequence.
+
 ![sequenceNodeUI.png](seqModelGoals/sequenceNodeUI.png)
 
