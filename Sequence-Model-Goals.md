@@ -56,3 +56,34 @@ This document contains initial thoughts about changes to the sequence model and 
 
 ![sequenceNodeUI.png](seqModelGoals/sequenceNodeUI.png)
 
+## Sequence Planning
+
+* Sequence Planning would have two views / editors.  A sequence table somewhat like the one we enjoy today and a loop hierarchy editor as well.  I believe we can go back and forth between the two.
+
+* The sequence table shows a row per dataset.  Columns appear for every parameter that differs across the sequence.  Parameters that never change are not shown in the table.
+
+* Select a row and you can edit the configuration for that step arbitrarily.  Hopefully just a simple property sheet look for all instruments.
+
+![propertySheet.png](seqModelGoals/propertySheet.png)
+
+* Insert and delete rows at-will anywhere.  Duplicate a row or rows.  Drag/drop to rearrange.
+
+![popup.png](seqModelGoals/popup.png)
+
+* Multi-select rows and the editor shows you values common across all selected steps and lets you change the value for all steps at once.
+
+![multiSelect.png](seqModelGoals/multiSelect.png)
+
+* Phase 2 checking can be performed at all steps.  Pinpoint the steps with problems.
+
+![p2Check.png](seqModelGoals/p2Check.png)
+
+* Initially creating a sequence or doing major edits may be easier to do with a nested-loop view like we have today.
+
+![nestedLoop.png](seqModelGoals/nestedLoop.png)
+
+* It should be possible to map back and forth, though there will sometimes be multiple ways to arrange loops that generate the same sequence.
+
+* For partially executed sequences, the loop structure might get a bit convoluted since the already executed steps would not be included.
+
+* This is not stored anywhere and doesn't appear in the science program tree view. Rather, you switch between the table view and the nested loop view.
