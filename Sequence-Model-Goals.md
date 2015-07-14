@@ -60,9 +60,9 @@ This document contains initial thoughts about changes to the sequence model and 
 
 * Here's an alternative that puts the log, execution, and planning into a single table-like view.
 
-  * I think I like this better because it emphasizes that it is a single sequence with steps in different stages of execution.  Past / Present / Future. 
+  * I think I like this better because it emphasizes that it is a single sequence with steps in different stages of execution.  Past (Log) / Present (Execution)/ Future (Planning).
 
-  * Only one step is selected at a time which seems more straightforward.
+  * Only one step is selected at a time which seems straightforward.
 
   * Past and present (log and execution) show the configuration in grey to indicate that it cannot be edited.
 
