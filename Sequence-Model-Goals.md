@@ -56,6 +56,24 @@ This document contains initial thoughts about changes to the sequence model and 
 
 ![sequenceNodeUI.png](seqModelGoals/sequenceNodeUI.png)
 
+## Sequence Node UI Alternative 
+
+* Here's an alternative that puts the log, execution, and planning into a single table-like view.
+
+  * I think I like this better because it emphasizes that it is a single sequence with steps in different stages of execution.  Past / Present / Future. 
+
+  * Only one step is selected at a time which seems more straightforward.
+
+  * Past and present (log and execution) show the configuration in grey to indicate that it cannot be edited.
+
+  * Only steps in the planning section at the bottom could be rearranged or edited.
+
+  * The "QA State" and "Comment" options would appear when you select an executed step.
+
+  * This view also provides a place for viewing the entire configuration for executed and executing steps.
+
+![combinedUI.png](seqModelGoals/combinedUI.png)
+
 ## Sequence Planning
 
 * Sequence Planning would have two views / editors.  A sequence table somewhat like the one we enjoy today and a loop hierarchy editor as well.  I believe we can go back and forth between the two.
