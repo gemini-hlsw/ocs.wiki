@@ -23,3 +23,7 @@ For the p1-schema we make a tarball with the xsd files. Do:
     project bundle_edu_gemini_model_p1
     modelDist
 
+The binaries are stored on the usual place
+
+    app/pit/target/<version>/<platform>
+
