@@ -1,28 +1,38 @@
-This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but the hope is that this will provide a starting point for discussing and refining our goals.  WARNING: this writing is pretty much stream of consciousness. 
+## Introduction and Motivation
+
+The term _sequence_ refers to the list of datasets, instrument configurations and offset positions for a Gemini observation.  Each individual dataset and its corresponding configuration is a _sequence step_.  The sequence is represented internally by a software model.  We use the sequence model for many purposes in the Observatory Control System and its client applications like the Observing Tool.  For example, we need the sequence model to calculate planned time, perform Phase 2 validation checks, and decide how to set up "smart" GCal Unit calibrations.
+
+Unfortunately the existing sequence model suffers from serious flaws which make it difficult to work with and maintain.  Model limitations have been holding back a number desireable features for more than a decade.  To get sense of what we mean by "flaws" there is no better example than the fragility issue that every Gemini observer knows well.  In particular, because the sequence is modeled internally as a collection of loops, once it has started executing it is difficult to change.  Just adding a few extra steps at the end to get better signal-to-noise can be challenging.  The reason is that any change to a loop produces additional steps which should have come before the last successfully executed step.  For example, consider a sequence configured roughly as a series of offset positions:
+
+  * Offset (ABBA)
+    * Observe 2X
+
+When unrolled into a series of steps, that will produce 8 datasets: A, A, B, B, B, B, A, A.  Now assume that the first 3 datasets have been collected: A, A, B.  If we change the "Observe 2X" to "Observe 3X" we should then generate 12 datasets: A, A, A, B, B, B, B, B, B, A, A, A yet already the 3rd dataset we collected doesn't match the sequence (it is at position B instead of A).
+
+This may not be a very realistic example but it should be easy to see how the existing representation is fragile.  Great pains were taken in the implemenation of Smart GCal for a similar reason -- the mapping of instrument configurations to required calibration steps can change after corresponding calibration steps have been executed.  We therefore attempt to record executed calibration step configurations in a immutable list but the implementation has proven to be buggy.
+
+The current sequence model is also slow because each time we need to know what the sequence will produce we much "unroll" the loops.  This is done repeatedly in the OT and is a contributing factor to the performance issues surrounding large programs.
+
+In order to solve all of these issues and permit new features like combining aquisition and science sequences in a single observation, we need to change the way that sequences are modeled internally.  Specifically we plan to switch to a flattened list of sequence steps instead of a collection of nested loops.  This may sounds like a trivial update but it will touch 15 years of code that have been built with the existing model.  There are a number of considerations to take into account, such as the impact on the size of the data sent between the OT and an ODB, how to handle synchronization conflicts, etc.
+
+The purpose of this document isn't to cover the technical details of how the implementation will work but rather to look at the possibilities that will be unlocked by a new sequence model.  The idea is to ensure that everyone is aware of and in agreement with our vision for the changes that will be implemented over the coming years.  This is important because it can help guide technical decisions about how the model represents the sequence and the types of operations it must support.  For example if there is a feature or change that we feel is important to the end user that turns out to be misguided, it can save complications in the model that would have otherwise been needed.  This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but our hope is that this will provide a starting point for discussing and refining the goals.
 
 ## Overview
 
-* _Flatten_ the entire sequence hierarchy into a single node.
-
-* Combine instrument, obslog, sequence, and at least part of the seqexec UI into a "Sequence" node.
-
-* Allow multiple sequence nodes per observation.
+We plan to _flatten_ the entire sequence hierarchy into a single node.  In particular, we will combine instrument, obslog, sequence, and at least part of the seqexec UI into a single "Sequence" node.  The Target and Conditions nodes would remain separate.  Eventually we will allow multiple sequence nodes per observation (for example to combine acquisition and science sequences).  You can think about the individual sequences as sharing the same target and conditions.
 
 ![flattened.png](seqModelGoals/flattened.png)
 
-* Internally each sequence becomes a simple list of steps, so there is no need to generate it every time it is needed.  The UI will be a challenge.
+Internally each sequence becomes a simple list of steps, so there is no need to generate it each time it is needed.  The UI will be a challenge, as is detailed in the next section. 
 
-* And/or logic between Sequence nodes eventually?  Then not needed between observations?
+Allowing multiple sequences per observations is a fundamental change and a number of issues will need to be worked out to make it a reality.  Sequences would becomes schedulable entities in this model and would need to be referred to individually.  Dataset labels might need to be updated to take this into account.  This change will impact the seqexec and QPT obviously, etc. etc.  Yet there is great benefit to switching to a flattened model even _before_ we allow multiple sequences per observation. We believe the work can be split into a number of phases:
 
-* Need a way of identifying sequences in order to queue them.  What is the impact on the QPT?  How is planned time computed?  What about observation status if some sequences are complete and others not?  Many issues to work out.
+  1. Flat sequence model and basic sequence editing.
+  2. Combine obslog and sequence node.
+  3. Multiple sequences per observation.
+  4. Seqexec controls.
 
-* There is benefit to switching to this model even before allowing multiple sequences. In other words, I think the work can be split into major phases starting with a single sequence per observation.
-
-  * Flat sequence model and basic sequence editing.
-  * Combine obslog and sequence node.
-  * Multiple sequences per observation.
-  * And/or logic.
-  * Seqexec controls.
+In the sections that follow, we will present a UI that assumes all these changes.  When we actual start to work on this project though, we would begin with just enough changes to flatten the sequence model and do basic sequence editing.  A release with just those changes could be made before moving on to later phases.
 
 ## Sequence Node UI
 
