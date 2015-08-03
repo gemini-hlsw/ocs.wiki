@@ -47,57 +47,25 @@ In the sections that follow, we will present UI ideas that assume all these chan
 
 ## Sequence Node UI
 
-* Roughly, a "Sequence" node could be divided into 3 areas:
+Roughly, a "Sequence" node could be divided into 3 areas representing the past, present, and future:
 
-  * Sequence Log - today's "Observing Log"
-  * Sequence Execution - current dataset being observed (if any)
-  * Sequence Planning - where remaining steps are configured
+  * __Sequence Log__ - This is today's "Observing Log".  It is an immutable view of any steps that have already been completed along with controls for setting QA State and adding comments. The Sequence Log appears once you first slew to the target or in general whenever an event from the seqexec is received for that sequence. As datasets are executed, they are pulled up from the planning area below to become immutable entries (as far as the config is concerned) in the log. For each dataset it shows the label that is assigned, the FITS file name, the QA state, comment (if any) and then the config.  Here we could provide options for downloading datasets from the Gemini Science Archive as well for the convenience of PIs, even providing an option to automatically download datasets as they become available. 
 
-* The Sequence Log appears once you first slew to the target or in general whenever an event from the seqexec is received for that sequence.
+  * __Sequence Execution__ - The current dataset being observed (if any).  Again this is an immutable view because it represents the dataset being observed at the moment.  Simple seqexec controls for pausing, aborting, resuming, etc. can eventually be incorporated as well.  Probably we should include a one-click mechanism to duplicate the dataset being executed into the top of the planning area below.
 
-  * For each dataset it shows the label that is assigned, the FITS file name, the QA state, GSA state, comment (if any) and then the config below.
-
-  * It seems like we should allow downloading datasets directly from the new  GSA.  Perhaps they should even automatically download while observing (if requested)?
-
-  * As datasets are executed, they are pulled up from the planning area below to become immutable entries (as far as the config is concerned) in the log.
-
-* Sequence Execution shows the currently executing dataset configuration and provides basic controls to pause and resume, stop, abort.  Others?  Probably a one-click way to duplicate the dataset into the top of the planning area, etc.
-
-* The Sequence Planning area is where the remaining sequence is put together.
-
-  * This can always be mutable, even while ongoing and after executed.
-
-  * If there are entries here though, the sequence won't be considered executed by default.
-
-  * Truly static values (like the MOS pre-imaging flag) should be presented differently somehow and not be editable once the sequence has started.
-
-  * Perform complete Phase 2 checks on all steps.  Show warning directly in the steps that have issues. (Today some phase 2 checks are only performed on the static instrument node.)
-
-  * Here "breakpoints" can be configured to automatically pause the sequence when reached.
-
-![sequenceNodeUI.png](seqModelGoals/sequenceNodeUI.png)
-
-## Sequence Node UI Alternative 
-
-* Here's an alternative that puts the log, execution, and planning into a single table-like view.
-
-  * I think I like this better because it emphasizes that it is a single sequence with steps in different stages of execution.  Past (Log) / Present (Execution)/ Future (Planning).
-
-  * Only one step is selected at a time which seems straightforward.
-
-  * Past and present (log and execution) show the configuration in grey to indicate that it cannot be edited.
-
-  * Only steps in the planning section at the bottom could be rearranged or edited.
-
-  * The "QA State" and "Comment" options would appear when you select an executed step.
-
-  * This view also provides a place for viewing the entire configuration for executed and executing steps.
+  * __Sequence Planning__ - This is where remaining steps are configured.  Since these steps have not been executed, there is no need to make them immutable, even after the sequence has been started.  (Until we have tight integration with the seqexec though, we will likely need to freeze editing until the sequence is paused or completed.  Otherwise we might allow a step to be edited that is currently under execution.)  Truly static values (like the MOS pre-imaging flag) should be presented differently somehow and not be editable once the sequence has started.  Whereas today Phase 2 checks are indicated at the root sequence node, we can place any warnings or errors directly in the corresponding steps.  As part of the eventual seqexec UI integration, "breakpoints" could be configured here as well in order to automatically pause the sequence when reached.
 
 ![combinedUI.png](seqModelGoals/combinedUI.png)
 
+In this mockup, the first two datasets are part of the log of executed steps.  These are followed by the single dataset that is currently executing.  There is a yellow pause button to indicuate seqexec controls beside the current dataset.  For the first three datasets the configuration is shown in grey to indicate that it cannot be edited.  The "QA State" and "Comment" options would appear when you select an executed step, as shown in the figure.
+
+Only steps in the planning section at the bottom (steps 4 and beyond in the picture)could be rearranged or edited.  The yellow triangle in the picture is meant to indicate that a breakpoint has been added at that step.  Note that the telescope offset and instrument configurations are shown as simple property sheets.  The idea is to present a uniform  interface rather than developing custom instrument layouts for each instrument.  Configuration that is shared across all steps is underlined, as is the case for the position angle and the MOS Pre-Imaging flag.
+
+
+
 ## Sequence Planning
 
-* Sequence Planning would have two views / editors.  A sequence table somewhat like the one we enjoy today and a loop hierarchy editor as well.  I believe we can go back and forth between the two.
+Sequence Planning would have two views / editors.  A sequence table somewhat like the one we enjoy today and a loop hierarchy editor as well.  It should be possible to go back and forth between the two views.
 
 ### Sequence Table
 
