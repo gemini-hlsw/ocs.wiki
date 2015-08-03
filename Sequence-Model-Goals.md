@@ -1,8 +1,8 @@
 ## Introduction and Motivation
 
-The term _sequence_ refers to the list of datasets, instrument configurations and offset positions involved in collecting data for a Gemini observation.  Each individual dataset and its corresponding configuration is a single _sequence step_.  The sequence is represented internally by a software model.  We use the sequence model for many purposes in the Observatory Control System and in its client applications like the Observing Tool.  For example, we need the sequence model to calculate planned time, perform Phase 2 validation checks, and decide how to set up "smart" GCal Unit arc and flat calibrations.
+The term _sequence_ refers to the list of datasets, instrument configurations and offset positions involved in collecting data for a Gemini observation.  Each individual dataset and its corresponding configuration is a single _sequence step_.  The sequence is represented internally by a software model called the _sequence model_.  We use the sequence model for many purposes in the Observatory Control System and in its client applications like the Observing Tool.  For example, we need the sequence model to calculate planned time, perform Phase 2 validation checks, and decide how to set up "smart" GCal Unit arc and flat calibrations.
 
-Unfortunately the existing sequence model suffers from serious flaws which make it difficult to work with and maintain.  Model limitations have been holding back a number desireable features for more than a decade.  To get sense of what we mean by "flaws" there is no better example than the fragility issue that every Gemini observer knows well.  In particular, because the sequence is modeled internally as a collection of loops, once it has started executing it is difficult to change.  Even adding a few extra steps at the end to get better signal-to-noise can be challenging.  The reason is that any change to a loop produces additional steps which, had they been executed in order, should have happened before the last successfully executed step.  For example, consider a sequence configured roughly as a series of offset positions:
+Unfortunately the existing sequence model suffers from serious flaws which make it difficult to work with and maintain.  Model limitations have been holding back a number desireable features for more than a decade.  To get sense of what we mean by "flaws" there is no better example than the fragility issue that every Gemini observer knows well.  In particular, because the sequence is modeled internally as a collection of loops, once it has started executing it is difficult to change.  Even adding a few extra steps at the end to get better signal-to-noise can be challenging.  The reason is that any change to a loop alters the entire sequence, even if some steps have already been executed.  For example, consider a simple sequence configured as a series of offset positions:
 
   * Offset (ABBA)
     * Observe 2X
@@ -13,11 +13,11 @@ When unrolled into a series of steps, that will produce 8 datasets: A, A, B, B, 
 
 This may not be a very realistic example but it should be easy to see how the existing representation is fragile.  Great pains were taken in the implemenation of Smart GCal for a similar reason -- the mapping of instrument configurations to required calibration configurations can change after the corresponding calibration steps have already been executed.  We therefore attempt to record executed calibration step configurations in an immutable list but the implementation has proven to be buggy.
 
-The current sequence model is also slow because each time we need to know what the sequence will produce we much "unroll" the loops.  This is done repeatedly in the OT and is a contributing factor to the performance issues surrounding large programs.
+The current sequence model is also slow because each time we need to know what the sequence will produce we must "unroll" the loops.  This is done repeatedly in the OT and is a contributing factor to the performance issues surrounding large programs.
 
 In order to solve all of these issues and permit new features like combining aquisition and science sequences in a single observation, we need to change the way that sequences are modeled internally.  Specifically we plan to switch to a flattened list of sequence steps instead of a collection of nested loops.  This may sound like a trivial update but it will touch 15 years of code that have been built with the existing model.  There are a number of considerations to take into account, such as the impact on the size of the data sent between the OT and an ODB, how to handle synchronization conflicts, etc.
 
-The purpose of this document isn't to cover the technical details of how the implementation will work but rather to look at the possibilities that will be unlocked by a new sequence model.  The idea is to ensure that everyone is aware of and in agreement with our vision for the changes that will be implemented over the coming years.  This is important because an upfront discussion can help guide technical decisions about how to represent the sequence and the types of operations the model must support.  For example if there is a feature that we feel is important to the end user that after discussion turns out to be misguided, it can save complications in the model that would have otherwise been needed.  This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but our hope is that this will provide a starting point for discussing and refining the goals.
+The purpose of this document isn't to cover the technical details of how the implementation will work but rather to look at the possibilities that will be unlocked by a new sequence model.  The idea is to ensure that everyone is aware of and in agreement with our vision for the changes that will be implemented over the coming years.  This is important because an upfront discussion can help guide technical decisions about how to represent the sequence and the types of operations the model must support.  For example if there is a feature that we feel is important to the end user that after discussion turns out to be misguided, removing it can save complications in the model that would have otherwise been needed.  This document contains initial thoughts about changes to the sequence model and the impact they could have on the UI.  The ideas are still pretty rough but our hope is that this will provide a starting point for discussing and refining the goals.
 
 ## Overview
 
@@ -49,7 +49,7 @@ In the sections that follow, we will present UI ideas that assume all these chan
 
 Roughly, a "Sequence" node could be divided into 3 areas representing the past, present, and future:
 
-  * __Sequence Log__ - This is today's "Observing Log".  It is an immutable view of any steps that have already been completed along with controls for setting QA State and adding comments. The Sequence Log appears once you first slew to the target or in general whenever an event from the seqexec is received for that sequence. As datasets are executed, they are pulled up from the planning area below to become immutable entries (as far as the config is concerned) in the log. For each dataset it shows the label that is assigned, the FITS file name, the QA state, comment (if any) and then the config.  Here we could provide options for downloading datasets from the Gemini Science Archive as well for the convenience of PIs, even providing an option to automatically download datasets as they become available. 
+  * __Sequence Log__ - This is today's "Observing Log".  It is an immutable view of any steps that have already been completed along with controls for setting QA State and adding comments. The Sequence Log appears once you first slew to the target or in general whenever an event from the seqexec is received for that sequence. As datasets are executed, they are pulled up from the planning area below to become immutable entries (as far as the config is concerned) in the log. For each dataset it shows the label that is assigned, the FITS file name, the QA state, comment (if any) and then the config.  Here we could provide options for downloading datasets from the Gemini Science Archive as well for the convenience of PIs. In fact, it should even be possible to automatically download datasets as they become available if desired.
 
   * __Sequence Execution__ - The current dataset being observed (if any).  Again this is an immutable view because it represents the dataset being observed at the moment.  Simple seqexec controls for pausing, aborting, resuming, etc. can eventually be incorporated as well.  Probably we should include a one-click mechanism to duplicate the dataset being executed into the top of the planning area below.
 
@@ -59,7 +59,7 @@ Roughly, a "Sequence" node could be divided into 3 areas representing the past, 
 
 In this mockup, the first two datasets are part of the log of executed steps.  These are followed by the single dataset that is currently executing.  There is a yellow pause button to indicuate seqexec controls beside the current dataset.  For the first three datasets the configuration is shown in grey to indicate that it cannot be edited.  The "QA State" and "Comment" options would appear when you select an executed step, as shown in the figure.
 
-Only steps in the planning section at the bottom (steps 4 and beyond in the picture)could be rearranged or edited.  The yellow triangle in the picture is meant to indicate that a breakpoint has been added at that step.  Note that the telescope offset and instrument configurations are shown as simple property sheets.  The idea is to present a uniform  interface rather than developing custom instrument layouts for each instrument.  Configuration that is shared across all steps is underlined, as is the case for the position angle and the MOS Pre-Imaging flag.
+Only steps in the planning section at the bottom (steps 4 and beyond in the picture) could be rearranged or edited.  The yellow triangle in the picture is meant to indicate that a breakpoint has been added at that step.  Note that the telescope offset and instrument configurations are shown as simple property sheets.  The idea is to present a uniform  interface rather than developing custom instrument layouts for each instrument.  Configuration that is shared across all steps is underlined, as is the case for the position angle and the MOS Pre-Imaging flag.
 
 ## Sequence Planning
 
@@ -94,25 +94,6 @@ It should be possible to map back and forth, though there will sometimes be mult
 ### Smart GCAL
 
 The UI doodles above deptict a "Night Baseline GCAL" row and show how that expands to two steps.  The expansion won't actually be stored in the model though, because it can change at any point in the future.  The OT simply reveals the mapping at the time the sequence is displayed.  Once a smart calibration is started, the notion of "smart" goes away and the current state of the expansion is kept as normal calibration sequence steps.  Similarly, if the user should edit a smart GCAL expansion (multi-step or not) it also loses its intelligence and becomes an ordinary manual calibration step.  With these changes to the model, it becomes possible to add support for smart darks which should work in a similar way.
-
-## Random Implementation Notes
-
-* Just like today's obslog node, the new Sequence node will feature a mix of values that are user-editable and values that should only be assigned in the server while executing the sequence.  An example of the later is the dataset file state (whether it has been found in the dataflow directory).
-
-* I think the solution to keeping this reasonable will be to maintain two program nodes per Sequence (though the OT will show them as one node).  This is exactly the same thing we do for today's Observing Log node.
-
-  * One node contains items edited only on the server.  This would be the seqexec events and data manager attributes (file state for example).
-
-  * The other node contains the user-editable sequence, QA State, comments, etc.  In the UI itself, steps will move from the planning area up to the log area but this need not imply that the sequence itself be modified.  The UI will know which steps to show in the log because we'll have events for those and dataset file information.
-
-* Special-case sync logic is a must.
-
-  * Changes to the configuration of datasets that have already been executed or started will be ignored (?) in the sync.  The UI of course will not present the user with the option of editing observed step configuration but the sync should enforce this anyway.  For one thing, a user can edit a sequence offline and later find that it has already been executed.
-
-  * We'll need a UI for resolving sync conflicts on a dataset-by-dataset basis.
-
-* Just as for today's obslog node, we will have to poll for updates to the server-only sequence node.  Using the planned time information, we know how long each dataset is expected to take so that gives us a good clue about when we should be especially eager for an update from the server vs when we should be able to wait a bit longer.
-
 
 
 
