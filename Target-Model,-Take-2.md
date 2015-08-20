@@ -107,8 +107,7 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 
 #### Prepare for Unavailable Coordinates
 
-- [Many PRs](https://github.com/gemini-hlsw/ocs/pulls?utf8=%E2%9C%93&q=is%3Apr+OCSADV-399) Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information.
-- Update existing calls to use new API, coping with missing coordinates in each case. So far this doesn't look too bad but it will be a multi-step task.
+- [Many PRs](https://github.com/gemini-hlsw/ocs/pulls?utf8=%E2%9C%93&q=is%3Apr+OCSADV-399) Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information. Update existing calls to use new API, coping with missing coordinates in each case. So far this doesn't look too bad but it will be a multi-step task.
 - Add P2 check requiring that coordinates are available for the entire scheduling block.
 - Remove old API.
 
