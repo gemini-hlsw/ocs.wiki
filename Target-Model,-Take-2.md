@@ -125,8 +125,8 @@ This is still rough. Once we start this it must be completed, so if we're not at
 
 #### Update SPTarget/ITarget
 - add new Target member
-- turn ITarget back into an interface and make a wrapper for new model. (looks easy)
-- update methods on TransitionalSPTarget (looks easy)
+- turn ITarget back into an interface and make a wrapper for new model.
+- update methods on TransitionalSPTarget to swap out immutable targets
 - fix TOO code that looks for an empty HMS target
 
 #### Update Skeleton Generation
