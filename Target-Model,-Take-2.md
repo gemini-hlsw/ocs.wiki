@@ -128,7 +128,7 @@ This is still rough. Once we start this it must be completed, so if we're not at
 - fix TOO code that looks for an empty HMS target
 
 #### Update Skeleton Generation
-- P1/P2 target conversion (should be easy)
+- P1/P2 target conversion (if PIT has not yet moved to core model)
 - Assign default scheduling block
 
 #### Import Conversions
