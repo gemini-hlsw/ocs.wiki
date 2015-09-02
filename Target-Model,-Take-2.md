@@ -108,6 +108,10 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 
 - [Many PRs](https://github.com/gemini-hlsw/ocs/pulls?utf8=%E2%9C%93&q=is%3Apr+OCSADV-399) Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information. Update existing calls to use new API, coping with missing coordinates in each case.
 
+#### Prepare for TOO Target Type
+
+- Add `.isTOO` to `ITarget` and factor out code that looks for an empty `HmsDegTarget`.
+
 ## 4. Finish Core Target Model
 
 - Remove `ConicTarget` types; we are dropping support. Existing ones will become 1-point ephemeris targets.
@@ -119,13 +123,12 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 
 ## 5. The Big Switch
 
-This is still rough. Once we start this it must be completed, so if we're not at this point by early September we may need to hold off until 16B.
+These changes will need to happen on a branch that is kept up to date with `develop`, which gets harder and harder as time goes on. So this work should be completed quickly. Some parts may be doable in isolation, like new target editors (which can go into the trunk but will not be visible to users yet).
 
 #### Update SPTarget/ITarget
 - add new Target member
 - turn ITarget back into an interface and make a wrapper for new model.
 - update methods on TransitionalSPTarget to swap out immutable targets
-- fix TOO code that looks for an empty HMS target
 
 #### Update Skeleton Generation
 - P1/P2 target conversion (if PIT has not yet moved to core model)
