@@ -113,7 +113,7 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 ## 4. Finish Core Target Model
 
 - Remove `ConicTarget` types; we are dropping support. Existing ones will become 1-point ephemeris targets.
-- Update ephemeris model to allow easy slicing and comparison.
+- Update ephemeris model to allow easy slicing and comparison. [Prototype here](https://gist.github.com/tpolecat/644e4f054d6f55078e1a).
 - PIO serializers for new model.
 - `TargetConfig` for new model.
 - add spectral distribution, spatial profile
@@ -150,5 +150,4 @@ This is still rough. Once we start this it must be completed, so if we're not at
 ## 6. TCS Integration
 
 This is likely to be a 16B feature. Basically we want to write out `.eph` files when an observation is enqueued, based on data in the ODB.
-
 
