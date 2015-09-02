@@ -102,8 +102,7 @@ These items are more involved. In the new model everything is immutable and coor
 The `SchedulingBlock` on `SPObservation` will be the basis for most time-based coordinate lookups, so we need to make it available.
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/500) Make an `Option[SchedulingBlock]` available in common contexts where coordinates are used.
-- Make the editor visible in all cases.
-- Add P2 check requiring that a scheduling block be provided for observations containing nonsidereal targets.
+
 
 #### Prepare for Unavailable Coordinates
 
@@ -117,19 +116,39 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 - Update ephemeris model to allow easy slicing and comparison.
 - PIO serializers for new model.
 - `TargetConfig` for new model.
+- add spectral distribution, spatial profile
+- add ephemeris to named target (?)
 
 ## 5. The Big Switch
 
 This is still rough. Once we start this it must be completed, so if we're not at this point by early September we may need to hold off until 16B.
 
-- Refactor old model to look as much like new model as possible.
-- Created PIO-level import conversions from old model.
-- Add a new `Target` member to the `SPTarget` and incrementally refactor code to use the new target. Code will continue to compile but will behave strangely in the interim. Construct a test plan on the fly.
+#### Update SPTarget/ITarget
+- add new Target member
+- turn ITarget back into an interface and make a wrapper for new model. (looks easy)
+- update methods on TransitionalSPTarget (looks easy)
+- fix TOO code that looks for an empty HMS target
 
+#### Update Skeleton Generation
+- P1/P2 target conversion (should be easy)
+- Assign default scheduling block
+
+#### Import Conversions
+- Conic ~> Nonsidereal (+ assign scheduling block)
+- HMS   ~> TOO or Sidereal
+- Named ~> Named
+
+#### OT Updates
+- Make scheduling block visible always
+- Update target editor. Borrow ephemermis editor/upload from PIT?
+
+#### New P2 Checks
+
+- scheduling block must be defined for nonsidereal targets
+- ephemeris must be defined for entire scheduling block
 
 ## 6. TCS Integration
 
 This is likely to be a 16B feature. Basically we want to write out `.eph` files when an observation is enqueued, based on data in the ODB.
-
 
 
