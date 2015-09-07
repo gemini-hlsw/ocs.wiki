@@ -257,6 +257,6 @@ where `e93f275` is the reference to the previous release commit.  At this point 
 [git flow]: http://nvie.com/posts/a-successful-git-branching-model
 [git rebase command]: https://www.atlassian.com/git/tutorial/rewriting-git-history#!rebase
 [pull requests]: https://help.github.com/articles/using-pull-requests
-[setting up]: https://github.com/gemini-hlsw/ocs-test/wiki/OcsDevelopmentSetup
+[setting up]: https://github.com/gemini-hlsw/ocs/wiki/OcsDevelopmentSetup
 [network]: https://github.com/gemini-hlsw/ocs/network
 [merge theirs]: http://stackoverflow.com/a/27338013
