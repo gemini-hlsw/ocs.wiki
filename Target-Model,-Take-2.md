@@ -158,6 +158,6 @@ These changes will need to happen on a branch that is kept up to date with `deve
 
 ## Current Schedule
 
-Plan for the weeks of Sep 13 (Green) and Sep 20 (Orange). We are uncommitted prior to the red line. Sorry the image is so small. You can click to embiggen.
+Plan for the weeks of Sep 13 (Green) and Sep 20 (Orange). We are uncommitted prior to the green line. Sorry the image is so small. You can click to embiggen.
 
 [![](https://raw.githubusercontent.com/tpolecat/tpolecat.github.io/master/assets/graph.png)](https://raw.githubusercontent.com/tpolecat/tpolecat.github.io/master/assets/graph.png)
