@@ -120,7 +120,6 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 - PIO serializers for new model.
 - `TargetConfig` for new model.
 - add spectral distribution, spatial profile
-- add method to create a TCS-compatible `.eph` file
 
 ## 5. The Big Switch
 
@@ -149,3 +148,7 @@ These changes will need to happen on a branch that is kept up to date with `deve
 
 - scheduling block must be defined for nonsidereal targets
 - ephemeris must be defined for entire scheduling block
+
+#### Ephemeris Robot
+
+- add cron task to write `.eph` files to TCS
