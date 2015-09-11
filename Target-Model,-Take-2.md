@@ -158,5 +158,5 @@ These changes will need to happen on a branch that is kept up to date with `deve
 
 ## Current Schedule
 
-Plan for the weeks of Sep 13 (Green) and Sep 20 (Orange)
+Plan for the weeks of Sep 13 (Green) and Sep 20 (Orange). We are uncommitted prior to the red line.
 
