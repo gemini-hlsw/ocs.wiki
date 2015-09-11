@@ -160,3 +160,4 @@ These changes will need to happen on a branch that is kept up to date with `deve
 
 Plan for the weeks of Sep 13 (Green) and Sep 20 (Orange). We are uncommitted prior to the red line.
 
+![](https://raw.githubusercontent.com/tpolecat/tpolecat.github.io/master/assets/graph.png)
