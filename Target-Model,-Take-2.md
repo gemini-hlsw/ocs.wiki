@@ -119,7 +119,7 @@ The `SchedulingBlock` on `SPObservation` will be the basis for most time-based c
 - Update ephemeris model to allow easy slicing and comparison. [Prototype here](https://gist.github.com/tpolecat/644e4f054d6f55078e1a).
 - [PR](https://github.com/gemini-hlsw/ocs/pull/593) PIO serializers for new model.
 - `TargetConfig` for new model.
-- add spectral distribution, spatial profile
+- [PR](https://github.com/gemini-hlsw/ocs/pull/604) add spectral distribution, spatial profile
 
 ## 5. The Big Switch
 
