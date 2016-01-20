@@ -50,7 +50,7 @@ pitVersion in ThisBuild := OcsVersion("2016A", false, 1, 1, 0)
 
 * The digits on the version are meaningful with respect to the schema version as follows
 
-2016A.(Semester).(Minor)
+   2016A.(Semester).(Minor)
 
 Where Semester can be either 1 corresponding to A and 2 corresponding to B. The minor
 
