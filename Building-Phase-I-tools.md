@@ -50,9 +50,17 @@ pitVersion in ThisBuild := OcsVersion("2016A", false, 1, 1, 0)
 
 * The digits on the version are meaningful with respect to the schema version as follows
 
-   2016A.(Semester).(Minor)
+    2016A.(Semester).(Minor)
 
-Where Semester can be either 1 corresponding to A and 2 corresponding to B. The minor
+Where Semester can be either 1 corresponding to A and 2 corresponding to B. The minor digit, is an increasing number that indicates changes on the schema. It starts at 1.
+
+For example the typical first version for an A semester will have version
+
+    2016A.1.1
+
+For the B semester it will be
+
+    2016B.2.1
 
 * The version number creates a distinct XML schema version which is validated when adding skeletons and (probably) in ITAC as well.
 
