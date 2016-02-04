@@ -8,3 +8,8 @@ On the OCS we have 3 applications that are released for OSX in the form of a DMG
 
 ## Obtaining the certificate
 
+Apple doesn't make it very easy to get a certificate, especially for applications not written with XCode, however after some digging a Developer ID certificate was obtained. To do this, Gemini ITS has a developer account and they can request a certificate. Note that certificates are valid for 5 years so this procedure may change by the time the current certificate expires:
+
+1. Login as the Team Agent onto [Apple Developer](https://developer.apple.com/), then go to MacApps -> Certificates -> Production
+
+[[images/developer_cert1.png]]
