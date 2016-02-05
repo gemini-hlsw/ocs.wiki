@@ -33,3 +33,31 @@ Apple doesn't make it very easy to get a certificate, especially for application
 * From the **Keychain Access** the Team Agent can export the key in p12 format where you should set it a password
 
 [[images/export_certificate.png]]
+
+## Install certificate
+
+Once you get the .p12 file, import it into the **Keychain Access** application, using the correct password. Once installed you should see a certificate on the list with the name `Developer ID Application: AURA Gemini Observatory (CERTIFICATE ID)`
+
+You can verify that the certificate is present with the command
+
+```
+security find-identity -v -p codesigning
+  1) [CERTIFICATE SHA] "Developer ID Application: AURA Gemini Observatory ([CERTIFICATE ID])"
+     1 valid identities found
+```
+
+## Signing the Application
+
+The build process will sign the application, first checking if the certificate is present. All the executables in the application need to be signed. The general command for signing is
+
+```
+codesign -f -s [CERTIFICATE SHA] file
+```
+
+## Verify Signed app
+
+You can check that the app is properly signed for Gatekeeper with the following command
+
+```
+spctl -a -v <Application>.app
+```
