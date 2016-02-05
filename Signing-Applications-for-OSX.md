@@ -30,5 +30,6 @@ Apple doesn't make it very easy to get a certificate, especially for application
 
 [[images/developer_cert5.png]]
 
-* From the **Keychain Access** the Team Agent can export the key in p12 format
+* From the **Keychain Access** the Team Agent can export the key in p12 format where you should set it a password
 
+[[images/export_certificate.png]]
