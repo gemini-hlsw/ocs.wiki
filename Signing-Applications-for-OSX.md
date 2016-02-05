@@ -54,10 +54,16 @@ The build process will sign the application, first checking if the certificate i
 codesign -f -s [CERTIFICATE SHA] file
 ```
 
+You may need to enable `codesign` to open the key, otherwise the build could fail it particular over SSH.
+As an alternative move the certificate to the System keychain
+
 ## Verify Signed app
 
 You can check that the app is properly signed for Gatekeeper with the following command
 
 ```
 spctl -a -v <Application>.app
+<Application>.app: accepted
+source=Developer ID
 ```
+
