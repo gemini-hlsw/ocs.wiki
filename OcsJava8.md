@@ -11,6 +11,13 @@ After installation you need to change your JAVA_HOME environment var to point to
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_45.jdk/Contents/Home
 ````
 
+Furthermore, while the OCS applications do not require specific locale settings, test cases may fail due to differences in date format parsing if your machine is configured to use anything other than the standard US locale. If you wish to keep your locale as is but still be able to run test cases locally, you can avoid failures by setting the _JAVA_OPTIONS environment variable:
+
+````
+export _JAVA_OPTIONS=-Duser.country=US
+````
+
+
 However, if need to switch back to a previous release often, you might get some mileage from jEnv:
 [http://www.jenv.be](http://www.jenv.be).  jEnv lets you quickly switch between java versions and define defaults for certain directories.
 
