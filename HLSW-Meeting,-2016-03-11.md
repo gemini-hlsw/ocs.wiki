@@ -13,8 +13,6 @@ and to model software to support cross building.  Namely:
 * Any dependency must provide a cross-built version for Scala.js, which
 somewhat complicates upgrading and maintenance.
 * Cross building in the current OCS build would likely be difficult.
-* Scala.js has an impact on how the build is structured, which libraries we use,
-how and when we upgrade them, etc.  This must be kept in mind going forward.
 
 ## ReactJS
 
