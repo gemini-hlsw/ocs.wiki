@@ -1,6 +1,3 @@
-
-# HLSW Meeting, 11 May, 2016
-
 In the context of ongoing work on the seqexec webapp and the promise it holds
 for a future web-based OT, we met to discuss associated technologies and
 potential sweeping changes.
