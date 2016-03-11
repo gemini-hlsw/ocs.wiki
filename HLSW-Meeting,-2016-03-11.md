@@ -39,7 +39,7 @@ OSGi:
 aren't entirely sure how well that works with large multi-part projects.  There
 is also an existing Idea build file generator sbt plugin that we can try if we
 run into problems.
-* There would be no need to add OSGi headers to library jars and we should be
+* Will no longer need to add OSGi headers to library jars and we should be
 able to use managed dependencies for most things.
 
 We identified several things provided by OSGi today that will have to be done
@@ -65,8 +65,8 @@ turning on the Data Manager by raising the startlevel.
 
 * __Code quality__.  Conflicting dependencies not an issue now but it could
 be easier to find different parts of the codebase using different versions of
-the same library.  OSGi also ruled out questionable technologies like AspectJ. 
-These things now have to be caught with peer review.
+the same library.  OSGi also ruled out questionable technologies like AspectJ
+and reflection.  These things now have to be caught with peer review.
 
 We agreed to keep OSGi for remaining releases based on the "OCS 2" model.  The
 new seqexec and web client however should assume that they will not be using
