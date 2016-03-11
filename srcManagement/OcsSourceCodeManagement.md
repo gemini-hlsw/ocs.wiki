@@ -257,6 +257,27 @@ where `e93f275` is the reference to the previous release commit.  At this point 
 [git flow]: http://nvie.com/posts/a-successful-git-branching-model
 [git rebase command]: https://www.atlassian.com/git/tutorial/rewriting-git-history#!rebase
 [pull requests]: https://help.github.com/articles/using-pull-requests
-[setting up]: https://github.com/gemini-hlsw/ocs-test/wiki/OcsDevelopmentSetup
+[setting up]: https://github.com/gemini-hlsw/ocs/wiki/OcsDevelopmentSetup
 [network]: https://github.com/gemini-hlsw/ocs/network
 [merge theirs]: http://stackoverflow.com/a/27338013
+
+### Checking out Remote Branches
+
+There may be instances where you want to check out a branch remotely from another user's repository, for example to work collaboratively on a branch or to create a branch off one of their branches to make changes dependent on their branch for a larger feature.
+
+In order to do so, you must generate an SSH key and add it to your github account.
+Detailed instructions to do so and to verify that everything is working properly can be found at <https://help.github.com/articles/generating-an-ssh-key>.
+
+In order to access another user's github branches, you must remote-add that user and then fetch their list of branches.
+For example, to set up access to and retrieve swalker2m's list of OCS branches, run the following commands:
+
+    git remote add swalker2m git@github.com:swalker2m/ocs.git
+    git fetch swalker2m
+
+Then another user's branch can be checked out into your own repository as follows:
+
+    git checkout -b feature/REL-123 swalker2m/feature/REL-123
+
+You can make changes on this branch, or branch on this branch, and then create PRs against their branch, which should only be visible to you and the owner of the original branch.
+
+If you receive a message about permissions being denied (public key), instructions to investigate and fix this problem can be found at <https://help.github.com/articles/error-permission-denied-publickey>.

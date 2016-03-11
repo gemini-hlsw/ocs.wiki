@@ -102,35 +102,55 @@ These items are more involved. In the new model everything is immutable and coor
 The `SchedulingBlock` on `SPObservation` will be the basis for most time-based coordinate lookups, so we need to make it available.
 
 - [PR](https://github.com/gemini-hlsw/ocs/pull/500) Make an `Option[SchedulingBlock]` available in common contexts where coordinates are used.
-- Make the editor visible in all cases.
-- Add P2 check requiring that a scheduling block be provided for observations containing nonsidereal targets.
+
 
 #### Prepare for Unavailable Coordinates
 
-- Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information.
-- Update existing calls to use new API, coping with missing coordinates in each case. So far this doesn't look too bad but it will be a multi-step task.
-- Add P2 check requiring that coordinates are available for the entire scheduling block.
-- Remove old API.
+- [Many PRs](https://github.com/gemini-hlsw/ocs/pulls?utf8=%E2%9C%93&q=is%3Apr+OCSADV-399) Add `ITarget` API calls to require an `Option[SPObservation]` and return optional coordinate information. Update existing calls to use new API, coping with missing coordinates in each case.
+
+#### Prepare for TOO Target Type
+
+- Add `.isTOO` to `ITarget` and factor out code that looks for an empty `HmsDegTarget`.
 
 ## 4. Finish Core Target Model
 
-- Remove `ConicTarget` types; we are dropping support. Existing ones will become 1-point ephemeris targets.
-- Update ephemeris model to allow easy slicing and comparison.
-- PIO serializers for new model.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/544) Remove `ConicTarget` types; we are dropping support. Existing ones will become 1-point ephemeris targets.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/556) Remove `NamedTarget` .. will need to covert existing ones to nonsidereal with empty ephemeris.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/557) Update ephemeris model to allow easy slicing and comparison. [Prototype here](https://gist.github.com/tpolecat/644e4f054d6f55078e1a).
+- [PR](https://github.com/gemini-hlsw/ocs/pull/593) PIO serializers for new model.
 - `TargetConfig` for new model.
+- [PR](https://github.com/gemini-hlsw/ocs/pull/604) add spectral distribution, spatial profile
 
 ## 5. The Big Switch
 
-This is still rough. Once we start this it must be completed, so if we're not at this point by early September we may need to hold off until 16B.
+These changes will need to happen on a branch that is kept up to date with `develop`, which gets harder and harder as time goes on. So this work should be completed quickly. Some parts may be doable in isolation, like new target editors (which can go into the trunk but will not be visible to users yet).
 
-- Refactor old model to look as much like new model as possible.
-- Created PIO-level import conversions from old model.
-- Add a new `Target` member to the `SPTarget` and incrementally refactor code to use the new target. Code will continue to compile but will behave strangely in the interim. Construct a test plan on the fly.
+#### Update SPTarget/ITarget
+- add new Target member
+- turn ITarget back into an interface and make a wrapper for new model.
+- update methods on TransitionalSPTarget to swap out immutable targets
 
+#### Update Skeleton Generation
+- P1/P2 target conversion (if PIT has not yet moved to core model)
+- Assign default scheduling block
 
-## 6. TCS Integration
+#### Import Conversions
+- Conic ~> Nonsidereal (+ assign scheduling block)
+- HMS   ~> TOO or Sidereal
+- Named ~> Named
 
-This is likely to be a 16B feature. Basically we want to write out `.eph` files when an observation is enqueued, based on data in the ODB.
+#### OT Updates
+- Make scheduling block visible always
+- Update target editor. Borrow ephemermis editor/upload from PIT?
+- Some kind of menu item to write `.eph` files to TCS install dir
 
+#### New P2 Checks
+
+- scheduling block must be defined for nonsidereal targets
+- ephemeris must be defined for entire scheduling block
+
+#### Ephemeris Robot
+
+- add cron task to write `.eph` files to TCS
 
 
