@@ -34,5 +34,5 @@ For a basic setup of the OCS project follow the steps at [OcsDevelopmentSetup](#
    > project app_ot
    > ocsDist Test
    ```
-8. In another shell repeat steps 5. and 6. but for OT
+8. In another shell repeat steps 5. and 6. but for OT.
 9. Start up OT and in the splash screen click on the `key manager` button and add a new key as staff.
