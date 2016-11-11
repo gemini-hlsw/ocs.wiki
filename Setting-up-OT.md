@@ -11,7 +11,7 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
 
    ```bash
    $ sbt
-   > project app_spd
+   > project app_spdb
    ```
 4. Create a test database.
 
