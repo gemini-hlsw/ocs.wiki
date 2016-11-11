@@ -18,7 +18,7 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
    ```bash
    > ocsDist Test
    ```
-5. In another shell cd into `app/spdb/target/spdb/2016A-test.1.1.1/Test/<username>` and run:
+5. In another shell cd into `app/spdb/target/spdb/2016A-test.1.1.1/Test/<username>` and run the database:
 
    ```bash
    $ ./spdb_2016A-test.1.1.1
