@@ -1,4 +1,4 @@
-For a basic setup of the OCS project follow the steps at [OcsDevelopmentSetup](#OcsDevelopmentSetup). First you need to configure `spdb` before setting up `OT`.
+For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]. First you need to configure `spdb` before setting up `OT`.
 
 1. In `app/spdb/build.sbt` add your configuration profile. You may use the
    existing profiles as templates.
