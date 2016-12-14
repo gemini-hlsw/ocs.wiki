@@ -7,7 +7,7 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
    ```bash
    $ sbt compile
    ```
-3. Switch `spd` project.
+3. Switch `spdb` project.
 
    ```bash
    $ sbt
