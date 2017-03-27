@@ -36,4 +36,4 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
    ```
 8. cd into `app/ot/target/ot/2016A-test.1.1.1/Test/<site>/`.
 9. Run the OT by executing `./ot_2016A-test.1.1.1`.
-10. In the splash screen click on the `key manager` button and add a new key as staff.
+10. In the splash screen click on the `key manager` button and add a new key as staff with the previously set password.
