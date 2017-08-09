@@ -1,4 +1,8 @@
-For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]. First you need to configure `spdb` before setting up `OT`.
+For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]. 
+
+# ODB
+
+First you need to configure `spdb` before any other Phase II tools.
 
 1. In `app/spdb/build.sbt` add your configuration profile. You may use the
    existing profiles as templates.
@@ -28,6 +32,9 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
    ```
    g! key set staff gemini <password>
    ```
+
+# OT
+
 7. Switch to sbt and build OT repeating the steps for `spdb`.
 
    ```
@@ -37,3 +44,7 @@ For a basic setup of the OCS project follow the steps at [[OcsDevelopmentSetup]]
 8. cd into `app/ot/target/ot/2016A-test.1.1.1/Test/<site>/`.
 9. Run the OT by executing `./ot_2016A-test.1.1.1`.
 10. In the splash screen click on the `key manager` button and add a new key as staff with the previously set password.
+
+# QPT
+
+TODO
