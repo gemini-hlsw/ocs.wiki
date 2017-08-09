@@ -8,4 +8,6 @@ OCS compilation frequently breaks in IntelliJ IDEA when doing upgrades. Here are
 
 - Before running `ocsBundleIdeaModule` remove all `.iml` files: `find . -iname '*.iml' | xargs rm`
 
-- If you get OOM errors you should increase the memory allocation parameters for the JVM in the build file, but here is a oneliner from which you can start fiddling until you find the ones that work for you: `sbt -J-Xmx12G -J-Xms12G -J-XX:ReservedCodeCacheSize=1024m -J-XX:MaxMetaspaceSize=4096m`.
+- If you get OOM errors you should increase the memory allocation parameters for the JVM in your sbt configuration file, but here is a oneliner from which you can start fiddling until you find the ones that work for you: `sbt -J-Xmx12G -J-Xms12G -J-XX:ReservedCodeCacheSize=1024m -J-XX:MaxMetaspaceSize=4096m`.
+
+If you are working with different ODB versions and do a `sbt clean` you'll have to rebuild the ODB versions not specified in the `build.sbt` file.
