@@ -47,4 +47,8 @@ First you need to configure `spdb` before any other Phase II tools.
 
 # QPT
 
-TODO
+This should be similar to how the same as the OT.
+
+If you might get an authentication related error, make sure the QPT `conf/config.properties` is set to `edu.gemini.qpt.ui.action.destination.user=telops`
+
+This should be generated correctly with the latest `ocs-credentials` code, so make sure you checked it out the latest version before trying to build it.
