@@ -1,6 +1,6 @@
 OCS builds can break in IntelliJ IDEA when upgrading IDEA plugins, the JDK, the OCS version or IDEA itself. Here are some tips you can try more or less to follow in order to try to fix it.
 
-- Make sure in `File` -> `Project Structure` -> `SDKs` the JDK home path is correctly selected. With a JDK version upgrade sometimes this path changes, so try to use a symlink (i. e. `/Library/Java/Home` if using the java homebrew cask) for the most current JDK home path. You can read more about JDK settings on[[OcsJava8]]. 
+- Make sure in `File` -> `Project Structure` -> `SDKs` the JDK home path is correctly selected. With a JDK version upgrade sometimes this path changes, so try to use a symlink (i. e. `/Library/Java/Home` if using the java homebrew cask) for the most current JDK home path. You can read more about JDK settings on [[OcsJava8]]. 
 
 - Try `File` -> `Invalidate Caches / Restart`.
 
