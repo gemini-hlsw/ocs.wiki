@@ -6,7 +6,9 @@ OCS builds can break in IntelliJ IDEA when upgrading IDEA plugins, the JDK, the 
 
 - Try in `sbt`: `ocsBundleIdeaModule`.
 
-- Before running `ocsBundleIdeaModule` remove all `.iml` files: `find . -iname '*.iml' | xargs rm`
+- Before running `ocsBundleIdeaModule` remove all `.iml` files: `find . -iname '*.iml' | xargs rm`.
+
+- Before removing all `.iml` files, remove `./app/all-bundles/idea/all-bundles.ipr`. In `sbt` switch to `all-bundles` project and run `ocsAppIdeaModule`. Open the new generated `ipr` file as new project in IDEA.
 
 - If you get OOM errors you should increase the memory allocation parameters for the JVM in your sbt configuration file, but here is a oneliner from which you can start fiddling until you find the ones that work for you: `sbt -J-Xmx12G -J-Xms12G -J-XX:ReservedCodeCacheSize=1024m -J-XX:MaxMetaspaceSize=4096m`.
 
