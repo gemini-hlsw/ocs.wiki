@@ -67,3 +67,11 @@ spctl -a -v <Application>.app
 source=Developer ID
 ```
 
+# OSX Notarization
+
+An extra step is to notarize the app, this is an asynchronous process where Apple verify the application follows certain rules.
+Notarized app show a message saying that Apple has verified them thus they feel more secure.
+
+![image](https://github.com/gemini-hlsw/ocs/assets/3615303/e78947bb-6a2a-4d51-b32b-c9e490d85b21)
+
+
