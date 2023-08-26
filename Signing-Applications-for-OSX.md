@@ -74,4 +74,36 @@ Notarized app show a message saying that Apple has verified them thus they feel 
 
 ![image](https://github.com/gemini-hlsw/ocs/assets/3615303/e78947bb-6a2a-4d51-b32b-c9e490d85b21)
 
+To notarize, after signing you need to issue this command
 
+```
+xcrun altool -t osx -f <name of app>.dmg --primary-bundle-id <bundle-id> --notarize-app --username <username-email> --password <pwd>
+```
+
+The credentials need to match the ones used to login to apple developer network
+
+As a result you'll get a message with a request id
+
+```
+No errors uploading 'app/pit/target/pit/2024A-test.1.1.8/MacOS/mac/pit_2024A-test.1.1.8_macos.dmg'.
+RequestUUID = e8ac3f87-5be8-4f5c-91ec-1e740f61ca25
+```
+
+That UUID can be used to follow the notarization process which is asynchronous, e.g.:
+
+```
+xcrun altool --notarization-info <UUID>  --username <username-email> --password <pwd>
+```
+
+Eventually you'll get a positive answer
+
+Once notarized the operating system will check the apple db to ensure the app was notarize
+
+# Stapling
+You can `staple` the notarization info in the app to also ensure it works if the user is offline
+
+```
+xcrun stapler staple <App>.dmg
+```
+
+# JDK
