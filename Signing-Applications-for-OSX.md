@@ -99,14 +99,14 @@ Eventually you'll get a positive answer
 
 Once notarized the operating system will check the apple db to ensure the app was notarize
 
-# Stapling
+## Stapling
 You can `staple` the notarization info in the app to also ensure it works if the user is offline
 
 ```
 xcrun stapler staple <App>.dmg
 ```
 
-# JDK/JRE
+## JDK/JRE
 As we are embedding the jre with the applications, we need a JRE that is amenable to notarization, in particular they need to be built with certain xcode version and specific compliation flags.
 
 A version known to work is from Adoptium JRE jdk8u382-b05
