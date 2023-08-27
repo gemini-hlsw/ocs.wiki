@@ -106,4 +106,7 @@ You can `staple` the notarization info in the app to also ensure it works if the
 xcrun stapler staple <App>.dmg
 ```
 
-# JDK
+# JDK/JRE
+As we are embedding the jre with the applications, we need a JRE that is amenable to notarization, in particular they need to be built with certain xcode version and specific compliation flags.
+
+A version known to work is from Adoptium JRE jdk8u382-b05
