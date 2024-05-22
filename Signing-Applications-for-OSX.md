@@ -77,22 +77,23 @@ Notarized app show a message saying that Apple has verified them thus they feel 
 To notarize, after signing you need to issue this command
 
 ```
-xcrun altool -t osx -f <name of app>.dmg --primary-bundle-id <bundle-id> --notarize-app --username <username-email> --password <pwd>
+xcrun notarytool submit --team-id <team-id> --username <username-email> --password <pwd>
 ```
 
-The credentials need to match the ones used to login to apple developer network
+The credentials are an app-specific password for the given user
 
 As a result you'll get a message with a request id
 
 ```
-No errors uploading 'app/pit/target/pit/2024A-test.1.1.8/MacOS/mac/pit_2024A-test.1.1.8_macos.dmg'.
-RequestUUID = e8ac3f87-5be8-4f5c-91ec-1e740f61ca25
+Successfully uploaded file
+  id: 6c0a7f7b-5144-49f7-b32c-8d83f826f41f
+  path: /Users/carlos.quiroz/code/noirlab/ocs/app/qpt/target/qpt/2024B-test.1.1.3/MacOS/mac/qpt_2024B-test.1.1.3_macos.dmg
 ```
 
 That UUID can be used to follow the notarization process which is asynchronous, e.g.:
 
 ```
-xcrun altool --notarization-info <UUID>  --username <username-email> --password <pwd>
+xcrun notarytool info --team-id <team-id> --username <username-email> --password <pwd> <request-id>
 ```
 
 Eventually you'll get a positive answer
