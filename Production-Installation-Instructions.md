@@ -1,5 +1,3 @@
-# Production Installation Instructions
-
 These instructions are written for Gemini South and semester 2024A, so adjust accordingly.
 
 * As I go, I remove older installations in `/home/software` and the old database files in `/mount/petrohue/odbhome/ugemini/spdb/spdb.active/`.  For example, we no longer need to keep around 2023A.1.1 or 2023A.1.2.
