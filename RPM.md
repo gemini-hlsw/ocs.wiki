@@ -16,7 +16,7 @@ the whole process is very slow, it can take several minutes but at the end you w
 `app/ot/target/ot/2025B.1.1.2/RPM64/ot-2025B.1.1.2-0.x86_64.rpm`
 
 Copy this file to sbfyum01 like
-`scp app/ot/target/ot/2025B.1.1.2/RPM64/ot-2025B.1.1.2-0.x86_64.rpm  yum@sbfyum-lv1:/usr/yum/repo/rhel/7/testing/x84_64`
+`scp app/ot/target/ot/2025B.1.1.2/RPM64/ot-2025B.1.1.2-0.x86_64.rpm  yum@sbfyum-lv1:/usr/yum/repo/rhel/9/testing/x86_64`
 
 **Pitfalls**
 
