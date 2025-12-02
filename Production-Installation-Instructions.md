@@ -6,7 +6,7 @@ These instructions are written for Gemini South and semester 2024A, so adjust ac
 
 * Turn off the `trpc` bundle via the telnet admin interface (`telnet gsodb 8224`): locate the `trpc` bundle from the listing you get with `lb` (#70 in this case) and `stop 70`. This prevents the OT from connecting and updating the database.
 
-* Turn off the `edu.gemini.wdba.xmlrpc.server` bundle (#67) in the hopes that this will prevent the seqexec from connecting.  I'm not sure if this is enough actually or if it will do what I hope it will.  At any rate, it won't hurt anything to turn it off.
+* Stop the seqexec, or alternatively turn off the `edu.gemini.wdba.xmlrpc.server` bundle (#67) in the hopes that this will prevent the seqexec from connecting.  I'm not sure if this is enough actually or if it will do what I hope it will.  At any rate, it won't hurt anything to turn it off.
 
 * At this point normally I'd create a backup directory manually in `/mount/petrohue/odbhome/ugemini/spdb/spdb.archive/20231212` and then via the telnet prompt `exportXML /mount/petrohue/odbhome/ugemini/spdb/spdb.archive/20231212`.  Because I'm doing this via Keeper though, I'll execute the cron task instead and let that finish:
 
